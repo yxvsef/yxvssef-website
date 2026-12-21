@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>yxvsef — Free Tools for Gamers & Creators</title>
+<meta name="description" content="Free open-source tools by yxvsef: crosshair overlays, key visualizer, CV analyzer, reaction test and aim trainer. No downloads needed for web demos.">
+<meta name="keywords" content="free crosshair, fortnite crosshair, key visualizer, cv analyzer, reaction test, aim trainer, open source tools">
+<meta property="og:title" content="yxvsef — Free Tools for Gamers & Creators">
+<meta property="og:description" content="Free open-source tools. Try the demos in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yxvssef.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%237c5cff' stroke-width='10'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070812;--panel:#10101f;--panel2:#15152b;--text:#f4f4fb;--muted:#a7a7c2;--line:#26264a;--a:#7c5cff;--b:#22d3ee;--c:#34d399;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(124,92,255,.35),transparent 60%),radial-gradient(800px 450px at 90% 0,rgba(34,211,238,.22),transparent 55%),var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,8,18,.72);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}.logo{font-weight:900;letter-spacing:.02em;font-size:20px}.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:18px;color:var(--muted);font-size:14px}.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:var(--panel2);cursor:pointer;color:var(--text)}
+.btn.primary{background:linear-gradient(90deg,var(--a),#5b8cff);border:0;color:#fff}.btn:hover{transform:translateY(-1px)}
+.hero{padding:84px 0 54px;text-align:center}.badge{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.03)}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:22px 0 16px;letter-spacing:-.03em}h1 .grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:720px;margin:0 auto;color:var(--muted);font-size:18px;line-height:1.65}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 10px}.stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-size:13px}
+section{padding:54px 0}h2{font-size:32px;letter-spacing:-.02em;margin:0 0 8px}.lead{color:var(--muted);line-height:1.65;max-width:720px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-weight:600}.chip.active{background:#fff;color:#111;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#3b3b73}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(124,92,255,.16);border:1px solid var(--line)}
+.card h3{margin:2px 0 0;font-size:19px}.card p{color:var(--muted);line-height:1.6;margin:0;flex:1}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.card .row{display:flex;gap:8px}.card .btn{padding:9px 14px;font-size:14px}
+.contrib{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.contrib .card p{font-size:14px}
+.donate{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;background:#0a0a18;border:1px solid var(--line);border-radius:12px;padding:12px;color:#cfd2ff}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;padding:11px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:20}.toast.show{transform:translateX(-50%)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.links{display:none}.hero{padding-top:54px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#">yxv<span>sef</span></a>
+<div class="links"><a href="#projects">Projects</a><a href="#contributions">Contributions</a><a href="#support">Support</a></div>
+<a class="btn primary" href="https://github.com/yxvsef" target="_blank" rel="noopener">GitHub ↗</a>
+</nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<span class="badge">● Open source · Free forever · No sign-up</span>
+<h1>Free tools for<br><span class="grad">gamers &amp; creators</span></h1>
+<p class="sub">I build small, useful, open-source tools — crosshair overlays, a key visualizer, a CV analyzer and browser games. Try the demos instantly, no download needed.</p>
+<div class="cta"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="https://yxvsef.github.io/free-reaction-aim-trainer/" target="_blank" rel="noopener">▶ Play reaction test</a></div>
+<div class="stats" id="stats"></div>
+</div>
+
+<section id="projects">
+<h2>Projects</h2><p class="lead">Everything is free and open source under the MIT license. Web tools run 100% in your browser — your data never leaves your device.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="contributions">
+<h2>Open-source contributions</h2><p class="lead">I also contribute to other projects: translations, bug fixes and documentation.</p>
+<div class="contrib" id="contrib"></div>
+</section>
+
+<section id="support">
+<h2>Support my work</h2><p class="lead">If a tool helped you, a small donation keeps them free. Always double-check the network before sending.</p>
+<div class="donate" id="donate"></div>
+</section>
+</main>
+
+<div class="wrap"><footer><span>© <span id="year"></span> yxvsef · yxvssef.com</span><span><a href="https://github.com/yxvsef" target="_blank" rel="noopener">github.com/yxvsef</a></span></footer></div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+/* ===== EDIT ME: all content lives here. Change text/links and the page updates. ===== */
+const SITE = {
+  stats: [
+    {n:"6+", label:"Open-source projects"},
+    {n:"2", label:"Live web demos"},
+    {n:"5", label:"Pull requests opened"},
+    {n:"1", label:"PR merged 🎉"}
+  ],
+  projects: [
+    {icon:"🎯", cat:"Gaming", name:"Free Reaction Test & Aim Trainer", desc:"Test your reflexes in milliseconds and train your FPS aim against the clock. Ranks, best scores and shareable results.", tags:["JavaScript","Browser game"], demo:"https://yxvsef.github.io/free-reaction-aim-trainer/", repo:"https://github.com/yxvsef/free-reaction-aim-trainer"},
+    {icon:"✚", cat:"Gaming", name:"Free Crosshair Overlay", desc:"A free, customizable crosshair overlay for FPS games. Colors, shapes, presets and hotkeys — no paywall.", tags:["Python","Windows","Overlay"], repo:"https://github.com/yxvsef/free-crosshair"},
+    {icon:"🏆", cat:"Gaming", name:"Free Fortnite Crosshair", desc:"A dedicated crosshair overlay tuned for Fortnite, with presets and instant toggle hotkeys.", tags:["Python","Fortnite","Overlay"], repo:"https://github.com/yxvsef/free-fortnite-crosshair"},
+    {icon:"⌨️", cat:"Streaming", name:"Free Key Visualizer", desc:"Show your WASD, space, shift and mouse clicks on stream. Themes, custom colors, opacity and size controls.", tags:["Python","OBS","Streamers"], repo:"https://github.com/yxvsef/free-key-visualizer"},
+    {icon:"📄", cat:"Web tools", name:"Free CV Analyzer", desc:"Paste your CV and a job post to get an ATS score, missing keywords and concrete fixes. 100% local and private.", tags:["JavaScript","ATS","Privacy"], demo:"https://yxvsef.github.io/free-cv-analyzer/", repo:"https://github.com/yxvsef/free-cv-analyzer"}
+  ],
+  contributions: [
+    {name:"presettle — Troubleshooting docs", desc:"Documentation section merged by the maintainer. ✅ Merged", url:"https://github.com/fonaziero/presettle/pull/11"},
+    {name:"GenAI Browser Tool — Markdown bug fix", desc:"Fixed list grouping in the markdown renderer, with regression tests.", url:"https://github.com/aaron-seq/GenAI-Browser-Tool/pull/67"},
+    {name:"siloe-care — Spanish calculator", desc:"Full Spanish translation of the calculator interface, formulas untouched.", url:"https://github.com/entdeveloppesource/siloe-care-public/pull/6"},
+    {name:"gitsos — Spanish README", desc:"Complete Spanish README translation, synced with upstream.", url:"https://github.com/Capacitator/gitsos/pull/10"},
+    {name:"whatfires — Spanish README", desc:"Complete Spanish README translation with fixed relative links.", url:"https://github.com/Capacitator/whatfires/pull/12"}
+  ],
+  donations: [
+    {coin:"BTC", network:"Bitcoin network", addr:"bc1q37hxfz8f0933ylr9w96wrcl8hc9tfskcwwxkjd"},
+    {coin:"USDC", network:"Solana network", addr:"6rt4CGLhR2crLoye3sMP4MPmCjLev3wHHPXTYLVSoytr"},
+    {coin:"USDT", network:"Solana network", addr:"6rt4CGLhR2crLoye3sMP4MPmCjLev3wHHPXTYLVSoytr"}
+  ]
+};
+/* ===== rendering (no need to edit below) ===== */
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+$("stats").innerHTML=SITE.stats.map(s=>`<div class="stat"><b>${s.n}</b><span>${s.label}</span></div>`).join("");
+const cats=["All",...new Set(SITE.projects.map(p=>p.cat))];
+let active="All";
+function renderFilters(){$("filters").innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" data-cat="${c}">${c}</button>`).join("");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();renderProjects();});}
+function renderProjects(){$("grid").innerHTML=SITE.projects.filter(p=>active==="All"||p.cat===active).map(p=>`
+ <article class="card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+ <div class="row">${p.demo?`<a class="btn primary" href="${p.demo}" target="_blank" rel="noopener">▶ Live demo</a>`:""}<a class="btn" href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></article>`).join("");}
+renderFilters();renderProjects();
+$("contrib").innerHTML=SITE.contributions.map(c=>`<article class="card"><h3 style="font-size:16px">${c.name}</h3><p>${c.desc}</p><div class="row"><a class="btn" href="${c.url}" target="_blank" rel="noopener">View PR ↗</a></div></article>`).join("");
+$("donate").innerHTML=SITE.donations.map((d,i)=>`<article class="card"><h3>${d.coin} <span style="color:var(--muted);font-size:13px;font-weight:600">· ${d.network}</span></h3><div class="addr">${d.addr}</div><div class="row"><button class="btn" data-copy="${i}">Copy address</button></div></article>`).join("");
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const a=SITE.donations[+b.dataset.copy].addr;
+ try{await navigator.clipboard.writeText(a);}catch(e){const t=document.createElement("textarea");t.value=a;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+ const toast=$("toast");toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1800);});
+</script>
+</body>
+</html>
