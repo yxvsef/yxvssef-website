@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">yxvssef</title>
+  <desc id="desc">yxvssef logo: a gradient YX monogram beside the yxvssef wordmark.</desc>
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset=".55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="164" rx="42" fill="#070812"/>
+  <rect x="8" y="8" width="164" height="164" rx="42" fill="url(#glass)"/>
+  <rect x="9.5" y="9.5" width="161" height="161" rx="40.5" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="3"/>
+  <!-- Y + X monogram: two strokes meet, then drop into a stem -->
+  <path d="M42 42 L90 94 L138 42" fill="none" stroke="url(#brand)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 94 V140" fill="none" stroke="url(#brand)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="138" cy="42" r="8" fill="#34d399"/>
+  <text x="205" y="112" font-family="Inter, Arial, Helvetica, sans-serif" font-size="82" font-weight="900" letter-spacing="-4" fill="#f6f6ff">yxv<tspan fill="url(#brand)">ssef</tspan><tspan dx="8" font-size="34" font-weight="800" letter-spacing="0" fill="#22d3ee">.com</tspan></text>
+</svg>
