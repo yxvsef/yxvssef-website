@@ -3,99 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>yxvsef — Free Tools for Gamers & Creators</title>
-<meta name="description" content="Free open-source tools by yxvsef: crosshair overlays, key visualizer, CV analyzer, reaction test and aim trainer. No downloads needed for web demos.">
-<meta name="keywords" content="free crosshair, fortnite crosshair, key visualizer, cv analyzer, reaction test, aim trainer, open source tools">
-<meta property="og:title" content="yxvsef — Free Tools for Gamers & Creators">
-<meta property="og:description" content="Free open-source tools. Try the demos in your browser.">
+<title>yxvsef — Designer & Developer | Free Tools, Web Experiences</title>
+<meta name="description" content="yxvsef designs and builds fast, beautiful digital products: free open-source tools for gamers, streamers and creators, live web demos and open-source contributions.">
+<meta name="keywords" content="yxvsef, designer, developer, portfolio, free crosshair, key visualizer, cv analyzer, reaction test, aim trainer, open source">
+<meta property="og:title" content="yxvsef — I design it. I build it.">
+<meta property="og:description" content="Designer & developer crafting free tools and web experiences people actually use.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yxvssef.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%237c5cff' stroke-width='10'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%2322d3ee'/%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23070812'/%3E%3Cpath d='M28 26 L50 52 L72 26 M50 52 V78' stroke='url(%23g)' stroke-width='11' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#070812;--panel:#10101f;--panel2:#15152b;--text:#f4f4fb;--muted:#a7a7c2;--line:#26264a;--a:#7c5cff;--b:#22d3ee;--c:#34d399;--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(124,92,255,.35),transparent 60%),radial-gradient(800px 450px at 90% 0,rgba(34,211,238,.22),transparent 55%),var(--bg);color:var(--text)}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,8,18,.72);border-bottom:1px solid var(--line);z-index:10}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}.logo{font-weight:900;letter-spacing:.02em;font-size:20px}.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.links{display:flex;gap:18px;color:var(--muted);font-size:14px}.links a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;border:1px solid var(--line);background:var(--panel2);cursor:pointer;color:var(--text)}
-.btn.primary{background:linear-gradient(90deg,var(--a),#5b8cff);border:0;color:#fff}.btn:hover{transform:translateY(-1px)}
-.hero{padding:84px 0 54px;text-align:center}.badge{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;background:rgba(255,255,255,.03)}
-h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:22px 0 16px;letter-spacing:-.03em}h1 .grad{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{max-width:720px;margin:0 auto;color:var(--muted);font-size:18px;line-height:1.65}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 10px}.stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-size:13px}
-section{padding:54px 0}h2{font-size:32px;letter-spacing:-.02em;margin:0 0 8px}.lead{color:var(--muted);line-height:1.65;max-width:720px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-weight:600}.chip.active{background:#fff;color:#111;border-color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#3b3b73}
-.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(124,92,255,.16);border:1px solid var(--line)}
-.card h3{margin:2px 0 0;font-size:19px}.card p{color:var(--muted);line-height:1.6;margin:0;flex:1}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
-.card .row{display:flex;gap:8px}.card .btn{padding:9px 14px;font-size:14px}
-.contrib{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.contrib .card p{font-size:14px}
-.donate{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;background:#0a0a18;border:1px solid var(--line);border-radius:12px;padding:12px;color:#cfd2ff}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;padding:11px 18px;border-radius:999px;font-weight:700;transition:.25s;z-index:20}.toast.show{transform:translateX(-50%)}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.links{display:none}.hero{padding-top:54px}}
+:root{
+  --bg:#05060f;--bg2:#0a0b1c;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.06);
+  --text:#f6f6ff;--muted:#a8a9c7;--faint:#6d6e8f;--line:rgba(255,255,255,.09);
+  --a:#7c5cff;--b:#22d3ee;--c:#34d399;--pink:#f472b6;--amber:#fbbf24;
+  --grad:linear-gradient(92deg,var(--a),var(--b) 55%,var(--c));
+  --radius:24px;--max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--a);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+/* ---------- ambient background ---------- */
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(90px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;display:block}
+.aurora i:nth-child(1){width:55vw;height:55vw;left:-12vw;top:-18vw;background:radial-gradient(circle,rgba(124,92,255,.5),transparent 65%);animation:drift1 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:46vw;height:46vw;right:-14vw;top:4vw;background:radial-gradient(circle,rgba(34,211,238,.38),transparent 65%);animation:drift2 26s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:40vw;height:40vw;left:32vw;bottom:-22vw;background:radial-gradient(circle,rgba(244,114,182,.26),transparent 65%);animation:drift1 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(9vw,6vw) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-8vw,10vw) scale(.9)}}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(124,92,255,.14),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(5,6,15,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#15152e,#0a0b1c);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:30px;color:var(--muted);font-size:14.5px;font-weight:600}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);border-radius:2px;transition:.3s}
+.links a:hover{color:#fff}.links a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:750;font-size:15px;border:1px solid var(--line);background:var(--panel2);transition:.25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:0 12px 34px -10px rgba(124,92,255,.75)}
+.btn.primary:hover{box-shadow:0 18px 44px -10px rgba(34,211,238,.65)}
+.btn.small{padding:10px 18px;font-size:14px}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--c)}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+/* ---------- hero ---------- */
+.hero{padding:190px 0 70px;text-align:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-size:13.5px;font-weight:650}
+.hero h1{font-size:clamp(52px,9.5vw,124px);line-height:.98;letter-spacing:-.04em;font-weight:900;margin:34px 0 26px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.14s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+.grad{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 6s ease-in-out infinite alternate}
+@keyframes gradmove{to{background-position:100% 0}}
+.outline{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.hero p.sub{max-width:760px;margin:0 auto;color:var(--muted);font-size:clamp(17px,2.2vw,20px);line-height:1.7}
+.hero p.sub b{color:#fff}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.cta .btn{padding:16px 32px;font-size:16px}
+.hero-note{margin-top:20px;color:var(--faint);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:74px 0 0;text-align:left}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(10px);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5)}
+.stat b{font-size:42px;font-weight:900;letter-spacing:-.03em;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:14px;font-weight:600}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;margin-top:80px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:52px;width:max-content;animation:scroll 30s linear infinite;font-weight:850;font-size:19px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.34);white-space:nowrap}
+.marquee-track em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0 20px}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--b);font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.kicker::before{content:"";width:34px;height:2px;background:var(--grad);border-radius:2px}
+h2{font-size:clamp(36px,5.4vw,62px);letter-spacing:-.035em;line-height:1.05;font-weight:900;margin:16px 0 16px}
+.lead{color:var(--muted);font-size:18px;line-height:1.7;max-width:760px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- services ---------- */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.service{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:36px 32px;overflow:hidden;transition:.35s}
+.service::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at var(--mx,50%) var(--my,0%),rgba(124,92,255,.18),transparent 65%);opacity:0;transition:.35s;pointer-events:none}
+.service:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.55)}
+.service:hover::before{opacity:1}
+.service .num{font-size:14px;font-weight:900;color:var(--faint);letter-spacing:.18em}
+.service .sicon{width:60px;height:60px;border-radius:19px;display:grid;place-items:center;margin:22px 0;background:linear-gradient(145deg,rgba(124,92,255,.25),rgba(34,211,238,.14));border:1px solid rgba(255,255,255,.14)}
+.service h3{font-size:24px;letter-spacing:-.02em;margin-bottom:12px}
+.service p{color:var(--muted);line-height:1.7}
+.service ul{list-style:none;margin-top:20px;display:grid;gap:9px;color:#d8d9f2;font-size:14.5px;font-weight:600}
+.service li::before{content:"✓ ";color:var(--c);font-weight:900}
+
+/* ---------- work ---------- */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:40px 0 26px}
+.chip{padding:10px 19px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;transition:.25s;background:var(--panel)}
+.chip:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.chip.active{background:#fff;color:#0a0b1c;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:30px;overflow:hidden;transition:.35s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:rgba(124,92,255,.6);box-shadow:0 30px 70px -30px rgba(124,92,255,.55)}
+.thumb{height:230px;position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb .art{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb .art{transform:scale(1.07)}
+.thumb .big{position:relative;font-size:88px;font-weight:900;letter-spacing:-.05em;color:rgba(255,255,255,.92);text-shadow:0 18px 50px rgba(0,0,0,.45)}
+.thumb .ring{position:absolute;width:210px;height:210px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.thumb .ring::before,.thumb .ring::after{content:"";position:absolute;background:rgba(255,255,255,.5)}
+.thumb .ring::before{left:50%;top:-34px;width:2px;height:34px}
+.thumb .ring::after{left:50%;bottom:-34px;width:2px;height:34px}
+.thumb .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 24px #fff}
+.thumb .keys{display:flex;gap:10px;position:relative}
+.thumb .key{width:64px;height:64px;border-radius:16px;background:rgba(5,6,15,.55);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-weight:900;font-size:22px;backdrop-filter:blur(4px)}
+.thumb .doc{width:150px;height:190px;border-radius:14px;background:rgba(255,255,255,.94);padding:20px;position:relative;box-shadow:0 26px 60px rgba(0,0,0,.4)}
+.thumb .doc i{display:block;height:9px;border-radius:5px;background:#c9cbe8;margin-bottom:12px}
+.thumb .doc i:first-child{width:62%;height:14px;background:linear-gradient(90deg,var(--a),var(--b))}
+.thumb .doc i:nth-child(3){width:82%}.thumb .doc i:nth-child(4){width:70%}
+.thumb .score{position:absolute;right:-22px;bottom:14px;background:#0a0b1c;color:var(--c);font-weight:900;padding:8px 14px;border-radius:999px;border:1px solid rgba(52,211,153,.5)}
+.cat-badge{position:absolute;top:18px;left:18px;z-index:2;padding:6px 13px;border-radius:999px;background:rgba(5,6,15,.6);border:1px solid rgba(255,255,255,.22);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.live-badge{position:absolute;top:18px;right:18px;z-index:2;padding:6px 13px;border-radius:999px;background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.55);color:#7ef0c1;font-size:12px;font-weight:850;letter-spacing:.06em}
+.card-body{padding:30px}
+.card-body h3{font-size:25px;letter-spacing:-.025em;margin-bottom:11px}
+.card-body p{color:var(--muted);line-height:1.7}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 24px}
+.tag{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- contributions / process ---------- */
+.contrib{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:48px}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;transition:.3s;display:flex;flex-direction:column;gap:10px}
+.pr:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.55)}
+.pr h3{font-size:17.5px;letter-spacing:-.01em}
+.pr p{color:var(--muted);font-size:14.5px;line-height:1.65;flex:1}
+.pill{align-self:flex-start;font-size:11.5px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.pill.merged{background:rgba(52,211,153,.15);color:#7ef0c1;border:1px solid rgba(52,211,153,.5)}
+.pill.open{background:rgba(251,191,36,.12);color:#ffd97a;border:1px solid rgba(251,191,36,.45)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px}
+.step{border-top:2px solid var(--line);padding-top:24px;position:relative}
+.step::before{content:"";position:absolute;top:-2px;left:0;width:52px;height:2px;background:var(--grad)}
+.step b{font-size:15px;letter-spacing:.16em;color:var(--faint)}
+.step h3{font-size:20px;margin:12px 0 9px;letter-spacing:-.02em}
+.step p{color:var(--muted);font-size:14.5px;line-height:1.65}
+
+/* ---------- donate / contact ---------- */
+.donate{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.coin{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;transition:.3s}
+.coin:hover{transform:translateY(-4px);border-color:rgba(251,191,36,.55)}
+.coin h3{font-size:22px}.coin h3 span{color:var(--muted);font-size:13px;font-weight:650}
+.addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:14px;color:#cfd2ff;margin:18px 0;line-height:1.6}
+.contact{margin:110px 0 0;position:relative;border:1px solid rgba(124,92,255,.45);border-radius:38px;padding:clamp(44px,7vw,84px);text-align:center;overflow:hidden;background:linear-gradient(160deg,rgba(124,92,255,.16),rgba(34,211,238,.07) 55%,rgba(52,211,153,.1))}
+.contact::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);left:50%;top:-320px;transform:translateX(-50%);pointer-events:none}
+.contact h2{position:relative;font-size:clamp(40px,6.5vw,76px)}
+.contact p{position:relative;color:var(--muted);font-size:18px;line-height:1.7;max-width:680px;margin:0 auto}
+.contact .cta{position:relative}
+.contact-cards{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;text-align:left}
+.ccard{background:rgba(5,6,15,.45);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.3s;display:block}
+.ccard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.35)}
+.ccard small{color:var(--faint);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+.ccard b{display:block;font-size:18px;margin-top:9px;word-break:break-word}
+.ccard span{color:var(--muted);font-size:14px}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:38px 0 46px;color:var(--faint);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;position:relative;z-index:2}
+footer a:hover{color:#fff}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#fff;color:#0a0b1c;padding:13px 24px;border-radius:999px;font-weight:800;transition:.35s cubic-bezier(.2,.8,.2,1);z-index:80;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.toast.show{transform:translate(-50%,0)}
+.top-btn{position:fixed;right:24px;bottom:24px;width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;font-size:20px;font-weight:900;z-index:70;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px -12px rgba(124,92,255,.8)}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+@media(max-width:980px){
+  .services,.donate,.contact-cards{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .links{display:none}
+}
+@media(max-width:620px){
+  .hero{padding-top:140px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .avail{display:none}
+  .thumb{height:190px}
+  section{padding-top:80px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<a class="logo" href="#">yxv<span>sef</span></a>
-<div class="links"><a href="#projects">Projects</a><a href="#contributions">Contributions</a><a href="#support">Support</a></div>
-<a class="btn primary" href="https://github.com/yxvsef" target="_blank" rel="noopener">GitHub ↗</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header id="header"><div class="wrap"><nav>
+  <a class="logo" href="#top" aria-label="yxvsef home">
+    <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 22 L50 52 L76 22 M50 52 V82" stroke="url(#lg)" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg></span>
+    yxv<span>sef</span>
+  </a>
+  <div class="links">
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#contributions">Open source</a><a href="#support">Support</a>
+  </div>
+  <span class="avail"><i></i>Available for work</span>
+  <a class="btn primary small" href="#contact">Hire me →</a>
 </nav></div></header>
 
-<main class="wrap">
-<div class="hero">
-<span class="badge">● Open source · Free forever · No sign-up</span>
-<h1>Free tools for<br><span class="grad">gamers &amp; creators</span></h1>
-<p class="sub">I build small, useful, open-source tools — crosshair overlays, a key visualizer, a CV analyzer and browser games. Try the demos instantly, no download needed.</p>
-<div class="cta"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="https://yxvsef.github.io/free-reaction-aim-trainer/" target="_blank" rel="noopener">▶ Play reaction test</a></div>
-<div class="stats" id="stats"></div>
-</div>
+<main class="wrap" id="top">
+  <div class="hero">
+    <span class="hero-badge">✦ Designer × Developer · Open source · Free tools people use</span>
+    <h1>
+      <span class="line"><span>I design it.</span></span>
+      <span class="line"><span><span class="outline">I build</span> <span class="grad">it.</span></span></span>
+    </h1>
+    <p class="sub">I'm <b>yxvsef</b> — I craft fast, beautiful digital products: crosshair overlays, streaming tools, browser games and web apps. <b>Designed to look premium. Built to just work.</b> Try the live demos, no download, no sign-up.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work ↓</a>
+      <a class="btn" href="https://yxvsef.github.io/free-reaction-aim-trainer/" target="_blank" rel="noopener">▶ Play the reaction test</a>
+    </div>
+    <p class="hero-note">Free forever · MIT licensed · Your data never leaves your browser</p>
+    <div class="stats" id="stats"></div>
+  </div>
 
-<section id="projects">
-<h2>Projects</h2><p class="lead">Everything is free and open source under the MIT license. Web tools run 100% in your browser — your data never leaves your device.</p>
-<div class="filters" id="filters"></div>
-<div class="grid" id="grid"></div>
-</section>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-<section id="contributions">
-<h2>Open-source contributions</h2><p class="lead">I also contribute to other projects: translations, bug fixes and documentation.</p>
-<div class="contrib" id="contrib"></div>
-</section>
+  <section id="services">
+    <span class="kicker reveal">What I do</span>
+    <h2 class="reveal">One person.<br><span class="grad">Design + code, end to end.</span></h2>
+    <p class="lead reveal">No hand-offs, no lost-in-translation. The person who designs your product is the person who ships it — pixel-perfect and production-ready.</p>
+    <div class="services" id="services-grid"></div>
+  </section>
 
-<section id="support">
-<h2>Support my work</h2><p class="lead">If a tool helped you, a small donation keeps them free. Always double-check the network before sending.</p>
-<div class="donate" id="donate"></div>
-</section>
+  <section id="work">
+    <span class="kicker reveal">Selected work</span>
+    <h2 class="reveal">Tools people<br><span class="grad">actually use.</span></h2>
+    <p class="lead reveal">Every project below is live, free and open source. Click a demo and use it right now — that's the portfolio.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="contributions">
+    <span class="kicker reveal">Open source</span>
+    <h2 class="reveal">I contribute<br><span class="grad">back, too.</span></h2>
+    <p class="lead reveal">Bug fixes, documentation and full Spanish translations for other people's projects — reviewed, tested and merged by their maintainers.</p>
+    <div class="contrib" id="contrib"></div>
+  </section>
+
+  <section id="process">
+    <span class="kicker reveal">How I work</span>
+    <h2 class="reveal">From idea to shipped,<br><span class="grad">without the drama.</span></h2>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section id="support">
+    <span class="kicker reveal">Support</span>
+    <h2 class="reveal">Keep the tools<br><span class="grad">free for everyone.</span></h2>
+    <p class="lead reveal">If a tool helped you win a game, land a job or grow your stream, a small donation keeps them free and ad-free. Always double-check the network before sending.</p>
+    <div class="donate" id="donate"></div>
+  </section>
+
+  <div class="contact reveal" id="contact">
+    <span class="avail"><i></i>Available for freelance &amp; collaborations</span>
+    <h2>Let's build something<br><span class="grad">people remember.</span></h2>
+    <p>Need a tool, a landing page, a streamer overlay or a full web experience? Tell me the idea — I'll design it, build it and ship it.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/yxvsef" target="_blank" rel="noopener">Message me on GitHub ↗</a>
+      <a class="btn" href="#work">Browse the work</a>
+    </div>
+    <div class="contact-cards">
+      <a class="ccard" href="https://github.com/yxvsef" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/yxvsef</b><span>Code, projects &amp; contributions</span></a>
+      <a class="ccard" href="https://yxvssef.com/"><small>Website</small><b>yxvssef.com</b><span>Portfolio &amp; live demos</span></a>
+      <a class="ccard" href="#support"><small>Support</small><b>Donate crypto</b><span>BTC · USDC · USDT — keep it free</span></a>
+    </div>
+  </div>
 </main>
 
-<div class="wrap"><footer><span>© <span id="year"></span> yxvsef · yxvssef.com</span><span><a href="https://github.com/yxvsef" target="_blank" rel="noopener">github.com/yxvsef</a></span></footer></div>
-<div class="toast" id="toast">Copied ✓</div>
+<div class="wrap"><footer>
+  <span>© <span id="year"></span> yxvsef · Designed &amp; built by hand, in one file.</span>
+  <span><a href="https://github.com/yxvsef" target="_blank" rel="noopener">GitHub</a> · <a href="#work">Work</a> · <a href="#contact">Contact</a></span>
+</footer></div>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status">Address copied ✓</div>
 
 <script>
 /* ===== EDIT ME: all content lives here. Change text/links and the page updates. ===== */
 const SITE = {
   stats: [
-    {n:"6+", label:"Open-source projects"},
-    {n:"2", label:"Live web demos"},
-    {n:"5", label:"Pull requests opened"},
-    {n:"1", label:"PR merged 🎉"}
+    {n:6, suffix:"+", label:"Open-source projects shipped"},
+    {n:2, suffix:"", label:"Live demos, zero downloads"},
+    {n:5, suffix:"", label:"Pull requests to other projects"},
+    {n:1, suffix:"", label:"PR merged by a maintainer"}
+  ],
+  marquee: ["UI Design","Web Development","Gaming Tools","Streamer Overlays","Open Source","JavaScript","Python","Landing Pages"],
+  services: [
+    {num:"01", icon:"pen", title:"Product & UI design",
+     desc:"Interfaces that feel expensive: bold typography, motion that means something, and layouts people understand in one second.",
+     points:["Landing pages that convert","Design systems & components","Mobile-first, responsive"]},
+    {num:"02", icon:"code", title:"Web development",
+     desc:"Fast, dependency-light websites and web apps. One file when possible, no bloat, instant loads, SEO built in.",
+     points:["JavaScript web tools & games","GitHub Pages deployment","Privacy-first: runs in browser"]},
+    {num:"03", icon:"bolt", title:"Gaming & streamer tools",
+     desc:"Overlays and utilities for players and creators: crosshairs, key visualizers, aim trainers — free where others charge.",
+     points:["FPS crosshair overlays","OBS-ready stream widgets","Hotkeys, themes, presets"]}
   ],
   projects: [
-    {icon:"🎯", cat:"Gaming", name:"Free Reaction Test & Aim Trainer", desc:"Test your reflexes in milliseconds and train your FPS aim against the clock. Ranks, best scores and shareable results.", tags:["JavaScript","Browser game"], demo:"https://yxvsef.github.io/free-reaction-aim-trainer/", repo:"https://github.com/yxvsef/free-reaction-aim-trainer"},
-    {icon:"✚", cat:"Gaming", name:"Free Crosshair Overlay", desc:"A free, customizable crosshair overlay for FPS games. Colors, shapes, presets and hotkeys — no paywall.", tags:["Python","Windows","Overlay"], repo:"https://github.com/yxvsef/free-crosshair"},
-    {icon:"🏆", cat:"Gaming", name:"Free Fortnite Crosshair", desc:"A dedicated crosshair overlay tuned for Fortnite, with presets and instant toggle hotkeys.", tags:["Python","Fortnite","Overlay"], repo:"https://github.com/yxvsef/free-fortnite-crosshair"},
-    {icon:"⌨️", cat:"Streaming", name:"Free Key Visualizer", desc:"Show your WASD, space, shift and mouse clicks on stream. Themes, custom colors, opacity and size controls.", tags:["Python","OBS","Streamers"], repo:"https://github.com/yxvsef/free-key-visualizer"},
-    {icon:"📄", cat:"Web tools", name:"Free CV Analyzer", desc:"Paste your CV and a job post to get an ATS score, missing keywords and concrete fixes. 100% local and private.", tags:["JavaScript","ATS","Privacy"], demo:"https://yxvsef.github.io/free-cv-analyzer/", repo:"https://github.com/yxvsef/free-cv-analyzer"}
+    {cat:"Gaming", art:"target", hue:"linear-gradient(135deg,#3b1d8f,#7c5cff 55%,#22d3ee)", name:"Free Reaction Test & Aim Trainer",
+     desc:"Test your reflexes in milliseconds and train your FPS aim against the clock. Ranks S–E, best scores and shareable results — straight in the browser.",
+     tags:["JavaScript","Browser game","Live demo"], demo:"https://yxvsef.github.io/free-reaction-aim-trainer/", repo:"https://github.com/yxvsef/free-reaction-aim-trainer"},
+    {cat:"Web tools", art:"doc", hue:"linear-gradient(135deg,#0b3b4d,#0e7490 55%,#34d399)", name:"Free CV Analyzer",
+     desc:"Paste your CV and a job post: instant ATS score, missing keywords and concrete fixes. 100% local — your CV never leaves your device.",
+     tags:["JavaScript","ATS","Privacy-first"], demo:"https://yxvsef.github.io/free-cv-analyzer/", repo:"https://github.com/yxvsef/free-cv-analyzer"},
+    {cat:"Gaming", art:"cross", hue:"linear-gradient(135deg,#4a1030,#be185d 55%,#f472b6)", name:"Free Crosshair Overlay",
+     desc:"A fully customizable crosshair overlay for FPS games — colors, shapes, presets and hotkeys. The paid apps' features, free forever.",
+     tags:["Python","Windows","Overlay"], repo:"https://github.com/yxvsef/free-crosshair"},
+    {cat:"Gaming", art:"cross", hue:"linear-gradient(135deg,#3a2a05,#b45309 55%,#fbbf24)", name:"Free Fortnite Crosshair",
+     desc:"A dedicated crosshair overlay tuned for Fortnite, with ready-made presets and instant toggle hotkeys mid-match.",
+     tags:["Python","Fortnite","Overlay"], repo:"https://github.com/yxvsef/free-fortnite-crosshair"},
+    {cat:"Streaming", art:"keys", hue:"linear-gradient(135deg,#10204a,#2563eb 55%,#22d3ee)", name:"Free Key Visualizer",
+     desc:"Show your WASD, space, shift and mouse clicks on stream. Neon, minimal and retro themes, custom colors, opacity and size.",
+     tags:["Python","OBS","Streamers"], repo:"https://github.com/yxvsef/free-key-visualizer"}
   ],
   contributions: [
-    {name:"presettle — Troubleshooting docs", desc:"Documentation section merged by the maintainer. ✅ Merged", url:"https://github.com/fonaziero/presettle/pull/11"},
-    {name:"GenAI Browser Tool — Markdown bug fix", desc:"Fixed list grouping in the markdown renderer, with regression tests.", url:"https://github.com/aaron-seq/GenAI-Browser-Tool/pull/67"},
-    {name:"siloe-care — Spanish calculator", desc:"Full Spanish translation of the calculator interface, formulas untouched.", url:"https://github.com/entdeveloppesource/siloe-care-public/pull/6"},
-    {name:"gitsos — Spanish README", desc:"Complete Spanish README translation, synced with upstream.", url:"https://github.com/Capacitator/gitsos/pull/10"},
-    {name:"whatfires — Spanish README", desc:"Complete Spanish README translation with fixed relative links.", url:"https://github.com/Capacitator/whatfires/pull/12"}
+    {status:"merged", name:"presettle — Troubleshooting docs", desc:"Documentation section reviewed, refined with the maintainer and merged into the project.", url:"https://github.com/fonaziero/presettle/pull/11"},
+    {status:"open", name:"GenAI Browser Tool — Markdown bug fix", desc:"Fixed list grouping in the markdown renderer, with five regression tests.", url:"https://github.com/aaron-seq/GenAI-Browser-Tool/pull/67"},
+    {status:"open", name:"siloe-care — Spanish calculator", desc:"Full Spanish translation of the calculator interface; formulas and CSV untouched.", url:"https://github.com/entdeveloppesource/siloe-care-public/pull/6"},
+    {status:"open", name:"gitsos — Spanish README", desc:"Complete Spanish README translation, kept in sync with the English original.", url:"https://github.com/Capacitator/gitsos/pull/10"},
+    {status:"open", name:"whatfires — Spanish README", desc:"Complete Spanish README translation with every relative link verified.", url:"https://github.com/Capacitator/whatfires/pull/12"}
+  ],
+  steps: [
+    {n:"STEP 01", title:"Listen", desc:"Your idea, your users, your deadline. I ask the annoying questions early so there are no surprises later."},
+    {n:"STEP 02", title:"Design", desc:"A bold, premium look tailored to your brand — shown to you before a single line of production code."},
+    {n:"STEP 03", title:"Build", desc:"Clean, fast code with real testing: syntax, links, edge cases. If it ships, it works."},
+    {n:"STEP 04", title:"Ship & support", desc:"Deployed, documented and easy to update. Small fixes after launch are part of the deal."}
   ],
   donations: [
     {coin:"BTC", network:"Bitcoin network", addr:"bc1q37hxfz8f0933ylr9w96wrcl8hc9tfskcwwxkjd"},
@@ -103,24 +361,151 @@ const SITE = {
     {coin:"USDT", network:"Solana network", addr:"6rt4CGLhR2crLoye3sMP4MPmCjLev3wHHPXTYLVSoytr"}
   ]
 };
-/* ===== rendering (no need to edit below) ===== */
-const $=id=>document.getElementById(id);
-$("year").textContent=new Date().getFullYear();
-$("stats").innerHTML=SITE.stats.map(s=>`<div class="stat"><b>${s.n}</b><span>${s.label}</span></div>`).join("");
-const cats=["All",...new Set(SITE.projects.map(p=>p.cat))];
-let active="All";
-function renderFilters(){$("filters").innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" data-cat="${c}">${c}</button>`).join("");
- document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();renderProjects();});}
-function renderProjects(){$("grid").innerHTML=SITE.projects.filter(p=>active==="All"||p.cat===active).map(p=>`
- <article class="card"><div class="icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p>
- <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
- <div class="row">${p.demo?`<a class="btn primary" href="${p.demo}" target="_blank" rel="noopener">▶ Live demo</a>`:""}<a class="btn" href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></article>`).join("");}
-renderFilters();renderProjects();
-$("contrib").innerHTML=SITE.contributions.map(c=>`<article class="card"><h3 style="font-size:16px">${c.name}</h3><p>${c.desc}</p><div class="row"><a class="btn" href="${c.url}" target="_blank" rel="noopener">View PR ↗</a></div></article>`).join("");
-$("donate").innerHTML=SITE.donations.map((d,i)=>`<article class="card"><h3>${d.coin} <span style="color:var(--muted);font-size:13px;font-weight:600">· ${d.network}</span></h3><div class="addr">${d.addr}</div><div class="row"><button class="btn" data-copy="${i}">Copy address</button></div></article>`).join("");
-document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{const a=SITE.donations[+b.dataset.copy].addr;
- try{await navigator.clipboard.writeText(a);}catch(e){const t=document.createElement("textarea");t.value=a;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
- const toast=$("toast");toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1800);});
+/* ===== rendering & effects (no need to edit below) ===== */
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+
+/* stats with animated counters */
+$("stats").innerHTML = SITE.stats.map(s =>
+  `<div class="stat reveal"><b><span class="count" data-n="${s.n}">0</span>${s.suffix}</b><span>${s.label}</span></div>`).join("");
+
+/* marquee (duplicated for a seamless loop) */
+const words = SITE.marquee.map((w,i)=> i%2 ? `<em>${w}</em>` : `<span>${w}</span>`).join("<span>✦</span>");
+$("marquee").innerHTML = words + "<span>✦</span>" + words + "<span>✦</span>";
+
+/* services */
+const ICONS = {
+  pen:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>',
+  code:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>',
+  bolt:'<svg width="27" height="27" viewBox="0 0 24 24" fill="#fbbf24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>'
+};
+$("services-grid").innerHTML = SITE.services.map(s => `
+  <article class="service reveal"><div class="num">/ ${s.num}</div>
+  <div class="sicon">${ICONS[s.icon]||ICONS.bolt}</div><h3>${s.title}</h3><p>${s.desc}</p>
+  <ul>${s.points.map(p=>`<li>${p}</li>`).join("")}</ul></article>`).join("");
+
+/* project artwork (pure CSS, no images to load) */
+function art(p){
+  if(p.art==="target") return `<div class="art" style="background:${p.hue}"></div><div class="ring"></div><div class="dot"></div>`;
+  if(p.art==="cross")  return `<div class="art" style="background:${p.hue}"></div><div class="ring"></div><div class="dot"></div>`;
+  if(p.art==="keys")   return `<div class="art" style="background:${p.hue}"></div><div class="keys"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span></div>`;
+  if(p.art==="doc")    return `<div class="art" style="background:${p.hue}"></div><div class="doc"><i></i><i></i><i></i><i></i><i></i><span class="score">ATS 92</span></div>`;
+  return `<div class="art" style="background:${p.hue}"></div>`;
+}
+const cats = ["All", ...new Set(SITE.projects.map(p=>p.cat))];
+let active = "All";
+function renderFilters(){
+  $("filters").innerHTML = cats.map(c =>
+    `<button class="chip ${c===active?'active':''}" data-cat="${c}">${c}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    active = b.dataset.cat; renderFilters(); renderProjects();
+  });
+}
+function renderProjects(){
+  $("grid").innerHTML = SITE.projects.filter(p => active==="All" || p.cat===active).map(p => `
+  <article class="card tilt">
+    <div class="thumb">${art(p)}<span class="cat-badge">${p.cat}</span>${p.demo?'<span class="live-badge">● LIVE DEMO</span>':''}</div>
+    <div class="card-body"><h3>${p.name}</h3><p>${p.desc}</p>
+    <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    <div class="row">${p.demo?`<a class="btn primary small" href="${p.demo}" target="_blank" rel="noopener">▶ Try it live</a>`:""}
+    <a class="btn small" href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+  </article>`).join("");
+  bindTilt();
+}
+renderFilters(); renderProjects();
+
+/* contributions, steps, donations */
+$("contrib").innerHTML = SITE.contributions.map(c => `
+  <article class="pr reveal"><span class="pill ${c.status}">${c.status==="merged"?"✓ Merged":"In review"}</span>
+  <h3>${c.name}</h3><p>${c.desc}</p>
+  <div class="row"><a class="btn small" href="${c.url}" target="_blank" rel="noopener">View pull request ↗</a></div></article>`).join("");
+$("steps").innerHTML = SITE.steps.map(s => `
+  <div class="step reveal"><b>${s.n}</b><h3>${s.title}</h3><p>${s.desc}</p></div>`).join("");
+$("donate").innerHTML = SITE.donations.map((d,i) => `
+  <article class="coin reveal"><h3>${d.coin} <span>· ${d.network}</span></h3>
+  <div class="addr">${d.addr}</div>
+  <button class="btn small" data-copy="${i}">Copy address</button></article>`).join("");
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+  const a = SITE.donations[+b.dataset.copy].addr;
+  try{ await navigator.clipboard.writeText(a); }
+  catch(e){ const t=document.createElement("textarea"); t.value=a; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const toast = $("toast"); toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"), 2000);
+});
+
+/* scroll reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll(".count").forEach(el => {
+    const target = +el.dataset.n, t0 = performance.now();
+    (function tick(t){ const k = Math.min(1,(t-t0)/1100);
+      el.textContent = Math.round(target * (1-Math.pow(1-k,3)));
+      if(k<1) requestAnimationFrame(tick); })(t0);
+  });
+  io.unobserve(e.target);
+}), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* header, progress bar, back-to-top */
+const header = $("header"), progress = $("progress"), topBtn = $("topBtn");
+addEventListener("scroll", () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  header.classList.toggle("scrolled", y > 24);
+  progress.style.width = (h > 0 ? y/h*100 : 0) + "%";
+  topBtn.classList.toggle("show", y > 700);
+}, {passive:true});
+topBtn.onclick = () => scrollTo({top:0, behavior:"smooth"});
+
+/* cursor glow + service spotlight + card tilt (fine pointers only) */
+if(matchMedia("(pointer:fine)").matches){
+  const glow = $("glow");
+  addEventListener("pointermove", e => { glow.style.left = e.clientX+"px"; glow.style.top = e.clientY+"px"; }, {passive:true});
+  document.querySelectorAll(".service").forEach(s => s.addEventListener("pointermove", e => {
+    const r = s.getBoundingClientRect();
+    s.style.setProperty("--mx", ((e.clientX-r.left)/r.width*100)+"%");
+    s.style.setProperty("--my", ((e.clientY-r.top)/r.height*100)+"%");
+  }));
+}
+function bindTilt(){
+  if(!matchMedia("(pointer:fine)").matches) return;
+  document.querySelectorAll(".tilt").forEach(card => {
+    card.onpointermove = e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+      card.style.transform = `perspective(1100px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-4px)`;
+    };
+    card.onpointerleave = () => card.style.transform = "";
+  });
+}
+bindTilt();
+
+/* starfield */
+(function(){
+  const cv = $("stars"), ctx = cv.getContext("2d");
+  let W, H, stars = [];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    stars = Array.from({length: Math.min(170, W/9)}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      r: Math.random()*1.4 + .3, s: Math.random()*.16 + .03,
+      tw: Math.random()*Math.PI*2
+    }));
+  }
+  size(); addEventListener("resize", size);
+  (function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(const st of stars){
+      const a = .35 + .4*Math.abs(Math.sin(t/1400 + st.tw));
+      ctx.globalAlpha = a; ctx.fillStyle = "#cfd2ff";
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 7); ctx.fill();
+      if(!reduced){ st.y -= st.s; if(st.y < -2){ st.y = H+2; st.x = Math.random()*W; } }
+    }
+    ctx.globalAlpha = 1;
+    if(!reduced) requestAnimationFrame(draw);
+  })(0);
+})();
 </script>
 </body>
 </html>

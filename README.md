@@ -1,8 +1,12 @@
 # yxvssef.com — portfolio website
 
 One single file: `index.html`. No build step, no dependencies, no extra cost.
-All content (projects, contributions, donation addresses) lives in the `SITE`
-object at the top of the `<script>` — edit it and the page updates.
+Ultra portfolio design: animated aurora + starfield, huge typography, services
+(design / development / gaming tools), selected work with live demos,
+open-source contributions, process, crypto donations and a big contact section.
+All content (stats, services, projects, contributions, steps, donation
+addresses) lives in the `SITE` object at the top of the `<script>` — edit it
+and the page updates. Animations respect `prefers-reduced-motion`.
 
 ## Publish for free (recommended: GitHub Pages + custom domain)
 
