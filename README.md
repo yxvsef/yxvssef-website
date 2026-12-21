@@ -1,12 +1,24 @@
 # yxvssef.com — portfolio website
 
 One single file: `index.html`. No build step, no dependencies, no extra cost.
-Ultra portfolio design: animated aurora + starfield, huge typography, services
-(design / development / gaming tools), selected work with live demos,
-open-source contributions, process, crypto donations and a big contact section.
-All content (stats, services, projects, contributions, steps, donation
-addresses) lives in the `SITE` object at the top of the `<script>` — edit it
-and the page updates. Animations respect `prefers-reduced-motion`.
+Ultra portfolio design: animated aurora + starfield, huge typography, six
+services (web design, programming, apps/custom tools, bug hunting & QA,
+Spanish ↔ English ↔ Arabic translation, and custom work), a free-tools hub
+(CV Analyzer, Reaction & Aim Trainer, crosshair overlays, key visualizer),
+selected work with live demos, open-source contributions, process, crypto
+donations and a big contact section.
+
+**Quote form (`#quote`)** — no backend and nothing stored: the visitor picks a
+service (translation shows a from/to language pair), budget, timeline and
+project details, sees a live preview, then sends via a pre-filled GitHub issue
+(public — the form warns and requires confirmation), by email (`mailto:`, once
+`SITE.contactEmail` is set to a real mailbox, e.g. `hello@yxvssef.com`), or
+copies the request to paste anywhere. Service/tool cards preselect the form.
+
+All content (stats, services, tools, projects, contributions, steps, donation
+addresses, contact email) lives in the `SITE` object at the top of the
+`<script>` — edit it and the page updates. Animations respect
+`prefers-reduced-motion`.
 
 ## Publish for free (recommended: GitHub Pages + custom domain)
 

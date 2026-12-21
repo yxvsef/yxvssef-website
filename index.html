@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>yxvsef — Designer & Developer | Free Tools, Web Experiences</title>
-<meta name="description" content="yxvsef designs and builds fast, beautiful digital products: free open-source tools for gamers, streamers and creators, live web demos and open-source contributions.">
-<meta name="keywords" content="yxvsef, designer, developer, portfolio, free crosshair, key visualizer, cv analyzer, reaction test, aim trainer, open source">
+<meta name="description" content="yxvsef — web design, programming, apps, bug hunting and Spanish / English / Arabic translation. Free tools: CV analyzer, reaction & aim trainer, crosshair overlays. Get a quote.">
+<meta name="keywords" content="yxvsef, web design, programming, app development, bug hunting, QA testing, translation Spanish English Arabic, free crosshair, key visualizer, cv analyzer, reaction test, aim trainer, open source">
 <meta property="og:title" content="yxvsef — I design it. I build it.">
 <meta property="og:description" content="Designer & developer crafting free tools and web experiences people actually use.">
 <meta property="og:type" content="website">
@@ -187,13 +187,63 @@ footer a:hover{color:#fff}
 .top-btn.show{opacity:1;pointer-events:auto}
 .top-btn:hover{transform:translateY(-3px)}
 
+
+/* ---------- tools hub ---------- */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:48px}
+.tool{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px 24px;overflow:hidden;transition:.3s;display:flex;flex-direction:column;gap:10px}
+.tool::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tool-grad,var(--grad))}
+.tool:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.32)}
+.tool .ticon{font-size:34px;line-height:1}
+.tool small{color:var(--c);font-weight:850;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.tool h3{font-size:20px;letter-spacing:-.02em}
+.tool p{color:var(--muted);font-size:14.5px;line-height:1.65;flex:1}
+.tool .row{margin-top:6px}
+.service .req{display:inline-block;margin-top:22px;font-weight:800;font-size:14.5px;color:var(--b)}
+.service .req:hover{color:#fff;text-decoration:underline}
+
+/* ---------- quote form ---------- */
+.quote-wrap{display:grid;grid-template-columns:1.55fr .85fr;gap:20px;margin-top:52px;align-items:start}
+.quote-form,.quote-side{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:clamp(26px,4vw,42px);backdrop-filter:blur(10px)}
+.quote-form{border-color:rgba(124,92,255,.4)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13.5px;font-weight:800;letter-spacing:.02em}
+.field label span{color:var(--faint);font-weight:650}
+.field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:15px;color:var(--text);padding:14px 16px;font:inherit;font-size:15px;transition:.25s;outline:none}
+.field textarea{min-height:150px;resize:vertical;line-height:1.6}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 21px) 55%,calc(100% - 15px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.field select option{background:#101126;color:var(--text)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--b);box-shadow:0 0 0 4px rgba(34,211,238,.14)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.service-pills{display:flex;flex-wrap:wrap;gap:8px}
+.spill{padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-weight:750;font-size:13.5px;transition:.22s}
+.spill:hover{color:#fff;border-color:rgba(255,255,255,.35);transform:translateY(-1px)}
+.spill.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 26px -10px rgba(124,92,255,.8)}
+.lang-pair{display:none}
+.lang-pair.show{display:grid}
+.check{display:flex;gap:11px;align-items:flex-start;color:var(--muted);font-size:13.5px;line-height:1.55;cursor:pointer}
+.check input{width:19px;height:19px;margin-top:1px;accent-color:var(--a);flex:none}
+.form-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+.form-note{color:var(--faint);font-size:13px;line-height:1.65;margin-top:16px}
+.form-status{min-height:24px;margin-top:14px;font-weight:750;font-size:14.5px;color:var(--amber)}
+.form-status.ok{color:var(--c)}
+.quote-side h3{font-size:23px;letter-spacing:-.02em;margin-bottom:14px}
+.quote-side>p{color:var(--muted);line-height:1.7;font-size:15px}
+.quote-side ul{list-style:none;display:grid;gap:13px;margin:24px 0;color:#d8d9f2;font-size:14.5px;font-weight:600}
+.quote-side li{display:flex;gap:11px;line-height:1.55}
+.quote-side li::before{content:"✓";color:var(--c);font-weight:900}
+.summary{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:17px;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#cfd2ff;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+
 @media(max-width:980px){
+  .quote-wrap{grid-template-columns:1fr}
   .services,.donate,.contact-cards{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,1fr)}
   .links{display:none}
 }
 @media(max-width:620px){
+  .form-grid{grid-template-columns:1fr}
   .hero{padding-top:140px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
@@ -221,10 +271,10 @@ footer a:hover{color:#fff}
     yxv<span>sef</span>
   </a>
   <div class="links">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#contributions">Open source</a><a href="#support">Support</a>
+    <a href="#services">Services</a><a href="#tools">Free tools</a><a href="#work">Work</a><a href="#quote">Get a quote</a><a href="#support">Support</a>
   </div>
   <span class="avail"><i></i>Available for work</span>
-  <a class="btn primary small" href="#contact">Hire me →</a>
+  <a class="btn primary small" href="#quote">Hire me →</a>
 </nav></div></header>
 
 <main class="wrap" id="top">
@@ -236,7 +286,8 @@ footer a:hover{color:#fff}
     </h1>
     <p class="sub">I'm <b>yxvsef</b> — I craft fast, beautiful digital products: crosshair overlays, streaming tools, browser games and web apps. <b>Designed to look premium. Built to just work.</b> Try the live demos, no download, no sign-up.</p>
     <div class="cta">
-      <a class="btn primary" href="#work">See my work ↓</a>
+      <a class="btn primary" href="#quote">Get a quote →</a>
+      <a class="btn" href="#work">See my work ↓</a>
       <a class="btn" href="https://yxvsef.github.io/free-reaction-aim-trainer/" target="_blank" rel="noopener">▶ Play the reaction test</a>
     </div>
     <p class="hero-note">Free forever · MIT licensed · Your data never leaves your browser</p>
@@ -250,6 +301,14 @@ footer a:hover{color:#fff}
     <h2 class="reveal">One person.<br><span class="grad">Design + code, end to end.</span></h2>
     <p class="lead reveal">No hand-offs, no lost-in-translation. The person who designs your product is the person who ships it — pixel-perfect and production-ready.</p>
     <div class="services" id="services-grid"></div>
+  </section>
+
+
+  <section id="tools">
+    <span class="kicker reveal">Free tools hub</span>
+    <h2 class="reveal">Use them now.<br><span class="grad">No download. No sign-up.</span></h2>
+    <p class="lead reveal">CV help, aim practice, crosshairs and streamer overlays — free tools you can open right now. Want your own version, a landing page to sell something, or a tool built for your community? Ask for a quote below.</p>
+    <div class="tools" id="tools-grid"></div>
   </section>
 
   <section id="work">
@@ -273,6 +332,91 @@ footer a:hover{color:#fff}
     <div class="steps" id="steps"></div>
   </section>
 
+
+  <section id="quote">
+    <span class="kicker reveal">Contact · Get a quote</span>
+    <h2 class="reveal">Tell me what<br><span class="grad">you want built.</span></h2>
+    <p class="lead reveal">Programming, web design, apps, bug hunting, Spanish ↔ English ↔ Arabic translation — or something completely custom. Fill this in and send it via GitHub or email. No account on this site, no backend, nothing is stored here.</p>
+    <div class="quote-wrap">
+      <form class="quote-form reveal" id="quoteForm" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label id="serviceLabel">What do you need? *</label>
+            <div class="service-pills" id="servicePills" role="group" aria-labelledby="serviceLabel"></div>
+          </div>
+          <div class="field">
+            <label for="qName">Your name *</label>
+            <input id="qName" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Martin" required>
+          </div>
+          <div class="field">
+            <label for="qContact">How do I reach you? * <span>(email, GitHub, Telegram…)</span></label>
+            <input id="qContact" name="contact" type="text" autocomplete="email" placeholder="you@email.com or @yourhandle" required>
+          </div>
+          <div class="field lang-pair" id="langPair">
+            <label for="qLangFrom">Translate from</label>
+            <select id="qLangFrom"><option>Spanish</option><option>English</option><option>Arabic</option></select>
+          </div>
+          <div class="field lang-pair" id="langPairTo">
+            <label for="qLangTo">Translate to</label>
+            <select id="qLangTo"><option>English</option><option>Spanish</option><option>Arabic</option></select>
+          </div>
+          <div class="field">
+            <label for="qBudget">Indicative budget <span>(helps me scope it)</span></label>
+            <select id="qBudget">
+              <option>Not sure yet — advise me</option>
+              <option>Under €100</option>
+              <option>€100 – €300</option>
+              <option>€300 – €1,000</option>
+              <option>€1,000+</option>
+              <option>Ongoing / hourly collaboration</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qTimeline">Timeline</label>
+            <select id="qTimeline">
+              <option>Flexible</option>
+              <option>As soon as possible</option>
+              <option>Within 1–2 weeks</option>
+              <option>Within a month</option>
+              <option>Long-term collaboration</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="qDetails">Tell me about the project *</label>
+            <textarea id="qDetails" placeholder="What should it do? Who is it for? Any examples you like? For bug hunting: which site/app and what may I test? For translation: topic, length and deadline." required></textarea>
+          </div>
+          <div class="field full">
+            <label for="qLinks">Reference links <span>(optional)</span></label>
+            <input id="qLinks" type="text" placeholder="https://… (a site you like, your current page, a repo)">
+          </div>
+          <label class="check field full">
+            <input type="checkbox" id="qPublic">
+            <span>I understand a GitHub issue is <b>public</b>: I won't include passwords, private data or anything secret. For private details, I'll use email / copy instead.</span>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn primary" id="sendGithub">Send via GitHub ↗</button>
+          <button type="button" class="btn" id="sendEmail">Send by email ✉</button>
+          <button type="button" class="btn" id="copyRequest">Copy request</button>
+        </div>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+        <p class="form-note">“Send via GitHub” opens a pre-filled issue you review before posting. “Send by email” opens your mail app with everything written. Nothing is sent until you press send there.</p>
+      </form>
+      <aside class="quote-side reveal">
+        <h3>What happens next?</h3>
+        <p>You send the brief. I reply with honest scope, price and timing — before you commit to anything.</p>
+        <ul>
+          <li>Clear quote, no surprise extras</li>
+          <li>Design shown before production code</li>
+          <li>Tested, documented, easy to update</li>
+          <li>Spanish, English &amp; Arabic welcome</li>
+        </ul>
+        <h3>Your request preview</h3>
+        <div class="summary" id="requestPreview">Pick a service and start writing…</div>
+      </aside>
+    </div>
+  </section>
+
   <section id="support">
     <span class="kicker reveal">Support</span>
     <h2 class="reveal">Keep the tools<br><span class="grad">free for everyone.</span></h2>
@@ -285,7 +429,8 @@ footer a:hover{color:#fff}
     <h2>Let's build something<br><span class="grad">people remember.</span></h2>
     <p>Need a tool, a landing page, a streamer overlay or a full web experience? Tell me the idea — I'll design it, build it and ship it.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/yxvsef" target="_blank" rel="noopener">Message me on GitHub ↗</a>
+      <a class="btn primary" href="#quote">Request a quote →</a>
+      <a class="btn" href="https://github.com/yxvsef" target="_blank" rel="noopener">Message me on GitHub ↗</a>
       <a class="btn" href="#work">Browse the work</a>
     </div>
     <div class="contact-cards">
@@ -307,6 +452,10 @@ footer a:hover{color:#fff}
 <script>
 /* ===== EDIT ME: all content lives here. Change text/links and the page updates. ===== */
 const SITE = {
+  /* TODO: set once a mailbox exists, e.g. "hello@yxvssef.com". Empty = email button explains and offers copy/GitHub. */
+  contactEmail: "",
+  githubUser: "yxvsef",
+  quoteRepo: "yxvssef-website",
   stats: [
     {n:6, suffix:"+", label:"Open-source projects shipped"},
     {n:2, suffix:"", label:"Live demos, zero downloads"},
@@ -315,16 +464,46 @@ const SITE = {
   ],
   marquee: ["UI Design","Web Development","Gaming Tools","Streamer Overlays","Open Source","JavaScript","Python","Landing Pages"],
   services: [
-    {num:"01", icon:"pen", title:"Product & UI design",
-     desc:"Interfaces that feel expensive: bold typography, motion that means something, and layouts people understand in one second.",
-     points:["Landing pages that convert","Design systems & components","Mobile-first, responsive"]},
-    {num:"02", icon:"code", title:"Web development",
-     desc:"Fast, dependency-light websites and web apps. One file when possible, no bloat, instant loads, SEO built in.",
-     points:["JavaScript web tools & games","GitHub Pages deployment","Privacy-first: runs in browser"]},
-    {num:"03", icon:"bolt", title:"Gaming & streamer tools",
-     desc:"Overlays and utilities for players and creators: crosshairs, key visualizers, aim trainers — free where others charge.",
-     points:["FPS crosshair overlays","OBS-ready stream widgets","Hotkeys, themes, presets"]}
+    {num:"01", icon:"pen", title:"Web design", quote:"Web design",
+     desc:"Landing pages and websites that look expensive and convert: bold typography, motion with meaning, understood in one second.",
+     points:["Landing pages that sell","Portfolio & business sites","Mobile-first, responsive"]},
+    {num:"02", icon:"code", title:"Programming & development", quote:"Programming / development",
+     desc:"Fast, dependency-light code: JavaScript web apps, Python tools and automations. Clean, tested and documented.",
+     points:["JavaScript & Python","Automations & scripts","GitHub Pages deployment"]},
+    {num:"03", icon:"bolt", title:"Apps & custom tools", quote:"App / custom tool",
+     desc:"Your idea as a real product: browser tools, gaming utilities, streamer widgets and small apps people actually use.",
+     points:["Gaming & streamer tools","OBS-ready overlays","Hotkeys, themes, presets"]},
+    {num:"04", icon:"bug", title:"Bug hunting & QA", quote:"Bug hunting / QA testing",
+     desc:"I hunt bugs before your users do: broken flows, edge cases, translation and UI issues — with clear, reproducible reports.",
+     points:["Web & app testing","Clear reproduction steps","Only authorised targets"]},
+    {num:"05", icon:"lang", title:"Translation ES · EN · عربي", quote:"Translation (ES / EN / Arabic)",
+     desc:"Spanish ↔ English ↔ Arabic translation for websites, apps, READMEs and product copy — natural, not word-for-word.",
+     points:["Websites, apps & docs","README & UI localisation","Cultural tone, not just words"]},
+    {num:"06", icon:"spark", title:"Something custom?", quote:"Custom / other",
+     desc:"A landing page to sell a product, a mini-game, a calculator, a design refresh… If it lives on a screen, ask me.",
+     points:["You describe it, I scope it","Honest price before starting","Small jobs welcome"]}
   ],
+  tools: [
+    {icon:"🎯", kind:"Practice · Live demo", name:"Reaction & Aim Trainer", grad:"linear-gradient(90deg,#7c5cff,#22d3ee)",
+     desc:"Reaction time in ms plus timed aim training. Ranks, best scores, shareable results.",
+     url:"https://yxvsef.github.io/free-reaction-aim-trainer/", cta:"▶ Play free", quote:"App / custom tool"},
+    {icon:"📄", kind:"Jobs · Live demo", name:"CV Analyzer", grad:"linear-gradient(90deg,#0e7490,#34d399)",
+     desc:"ATS score and missing keywords for your CV vs a job post. 100% private, in your browser.",
+     url:"https://yxvsef.github.io/free-cv-analyzer/", cta:"▶ Analyse my CV", quote:"App / custom tool"},
+    {icon:"✛", kind:"Gaming · Free download", name:"Crosshair Overlay", grad:"linear-gradient(90deg,#be185d,#f472b6)",
+     desc:"Custom FPS crosshair: colours, shapes, presets and hotkeys. Free where others charge.",
+     url:"https://github.com/yxvsef/free-crosshair", cta:"Get it free ↗", quote:"App / custom tool"},
+    {icon:"✚", kind:"Gaming · Free download", name:"Fortnite Crosshair", grad:"linear-gradient(90deg,#b45309,#fbbf24)",
+     desc:"Crosshair overlay tuned for Fortnite, with ready presets and instant toggle mid-match.",
+     url:"https://github.com/yxvsef/free-fortnite-crosshair", cta:"Get it free ↗", quote:"App / custom tool"},
+    {icon:"⌨️", kind:"Streaming · Free download", name:"Key Visualizer", grad:"linear-gradient(90deg,#2563eb,#22d3ee)",
+     desc:"Show WASD, space, shift and mouse on stream. Themes, colours, opacity and size.",
+     url:"https://github.com/yxvsef/free-key-visualizer", cta:"Get it free ↗", quote:"App / custom tool"},
+    {icon:"✦", kind:"Your idea here", name:"Want your own tool?", grad:"linear-gradient(90deg,#7c5cff,#f472b6)",
+     desc:"A tool, landing page or mini-app for your audience or business — designed and built for you.",
+     url:"#quote", cta:"Request a quote →", quote:"Custom / other"}
+  ],
+  quoteServices: ["Web design","Programming / development","App / custom tool","Bug hunting / QA testing","Translation (ES / EN / Arabic)","Custom / other"],
   projects: [
     {cat:"Gaming", art:"target", hue:"linear-gradient(135deg,#3b1d8f,#7c5cff 55%,#22d3ee)", name:"Free Reaction Test & Aim Trainer",
      desc:"Test your reflexes in milliseconds and train your FPS aim against the clock. Ranks S–E, best scores and shareable results — straight in the browser.",
@@ -377,12 +556,16 @@ $("marquee").innerHTML = words + "<span>✦</span>" + words + "<span>✦</span>"
 const ICONS = {
   pen:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>',
   code:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>',
-  bolt:'<svg width="27" height="27" viewBox="0 0 24 24" fill="#fbbf24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>'
+  bolt:'<svg width="27" height="27" viewBox="0 0 24 24" fill="#fbbf24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+  bug:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="6"/><path d="M12 7V4M8 5l2 2M16 5l-2 2M6 13H3M21 13h-3M7 18l-2 2M17 18l2 2"/></svg>',
+  lang:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>',
+  spark:'<svg width="27" height="27" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>'
 };
 $("services-grid").innerHTML = SITE.services.map(s => `
   <article class="service reveal"><div class="num">/ ${s.num}</div>
   <div class="sicon">${ICONS[s.icon]||ICONS.bolt}</div><h3>${s.title}</h3><p>${s.desc}</p>
-  <ul>${s.points.map(p=>`<li>${p}</li>`).join("")}</ul></article>`).join("");
+  <ul>${s.points.map(p=>`<li>${p}</li>`).join("")}</ul>
+  <a class="req" href="#quote" data-quote-service="${s.quote}">Request this →</a></article>`).join("");
 
 /* project artwork (pure CSS, no images to load) */
 function art(p){
@@ -413,6 +596,97 @@ function renderProjects(){
   bindTilt();
 }
 renderFilters(); renderProjects();
+
+
+/* tools hub */
+$("tools-grid").innerHTML = SITE.tools.map(t => `
+  <article class="tool reveal" style="--tool-grad:${t.grad}">
+    <div class="ticon" aria-hidden="true">${t.icon}</div><small>${t.kind}</small>
+    <h3>${t.name}</h3><p>${t.desc}</p>
+    <div class="row"><a class="btn small ${t.url.startsWith('#')?'primary':''}" href="${t.url}" ${t.url.startsWith('http')?'target="_blank" rel="noopener"':''} ${t.quote?`data-quote-service="${t.quote}"`:''}>${t.cta}</a></div>
+  </article>`).join("");
+
+/* ===== quote form: no backend. Builds a message for GitHub / mailto / clipboard. ===== */
+let quoteService = SITE.quoteServices[0];
+const q = id => $(id);
+function renderServicePills(){
+  $("servicePills").innerHTML = SITE.quoteServices.map(sv =>
+    `<button type="button" class="spill ${sv===quoteService?'active':''}" data-service="${sv}" aria-pressed="${sv===quoteService}">${sv}</button>`).join("");
+  document.querySelectorAll(".spill").forEach(b => b.onclick = () => selectService(b.dataset.service));
+  const isTranslation = quoteService.startsWith("Translation");
+  q("langPair").classList.toggle("show", isTranslation);
+  q("langPairTo").classList.toggle("show", isTranslation);
+}
+function selectService(sv){
+  if(!SITE.quoteServices.includes(sv)) sv = "Custom / other";
+  quoteService = sv; renderServicePills(); updatePreview();
+}
+document.querySelectorAll("[data-quote-service]").forEach(a =>
+  a.addEventListener("click", () => selectService(a.dataset.quoteService)));
+
+function requestText(){
+  const lines = [
+    "Service: " + quoteService,
+    "Name: " + (q("qName").value.trim() || "—"),
+    "Contact: " + (q("qContact").value.trim() || "—")
+  ];
+  if(quoteService.startsWith("Translation"))
+    lines.push("Languages: " + q("qLangFrom").value + " → " + q("qLangTo").value);
+  lines.push("Indicative budget: " + q("qBudget").value);
+  lines.push("Timeline: " + q("qTimeline").value);
+  lines.push("", "Project details:", q("qDetails").value.trim() || "—");
+  if(q("qLinks").value.trim()) lines.push("", "Reference links:", q("qLinks").value.trim());
+  return lines.join("\n");
+}
+function updatePreview(){ q("requestPreview").textContent = requestText(); }
+["qName","qContact","qLangFrom","qLangTo","qBudget","qTimeline","qDetails","qLinks"]
+  .forEach(id => q(id).addEventListener("input", updatePreview));
+renderServicePills(); updatePreview();
+
+function setStatus(msg, ok){
+  const el = q("formStatus"); el.textContent = msg; el.classList.toggle("ok", !!ok);
+}
+function validate(){
+  const missing = [];
+  if(!q("qName").value.trim()) missing.push("your name");
+  if(!q("qContact").value.trim()) missing.push("how to reach you");
+  if(q("qDetails").value.trim().length < 10) missing.push("a few details about the project");
+  if(missing.length){ setStatus("Almost there — add " + missing.join(", ") + "."); return false; }
+  return true;
+}
+q("sendGithub").onclick = () => {
+  if(!validate()) return;
+  if(!q("qPublic").checked){
+    setStatus("Tick the box confirming you know a GitHub issue is public — or use email / copy for private details.");
+    q("qPublic").focus(); return;
+  }
+  const title = "[Quote] " + quoteService + " — " + q("qName").value.trim();
+  const url = "https://github.com/" + SITE.githubUser + "/" + SITE.quoteRepo +
+    "/issues/new?title=" + encodeURIComponent(title) +
+    "&body=" + encodeURIComponent(requestText() + "\n\n— Sent from yxvssef.com");
+  window.open(url, "_blank", "noopener");
+  setStatus("GitHub opened with your request pre-filled — review it and press “Submit new issue”.", true);
+};
+q("sendEmail").onclick = () => {
+  if(!validate()) return;
+  if(!SITE.contactEmail){
+    setStatus("Email isn't set up on this page yet — use “Send via GitHub” or “Copy request” and paste it anywhere.");
+    return;
+  }
+  const subject = "[Quote] " + quoteService + " — " + q("qName").value.trim();
+  location.href = "mailto:" + SITE.contactEmail +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(requestText());
+  setStatus("Your mail app should open with the request written — just press send.", true);
+};
+q("copyRequest").onclick = async () => {
+  if(!validate()) return;
+  try{ await navigator.clipboard.writeText(requestText()); }
+  catch(e){ const t=document.createElement("textarea"); t.value=requestText(); document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  setStatus("Request copied ✓ Paste it into GitHub, email or any chat.", true);
+  const toast = $("toast"); toast.textContent = "Request copied ✓"; toast.classList.add("show");
+  setTimeout(()=>{ toast.classList.remove("show"); toast.textContent = "Address copied ✓"; }, 2000);
+};
 
 /* contributions, steps, donations */
 $("contrib").innerHTML = SITE.contributions.map(c => `
