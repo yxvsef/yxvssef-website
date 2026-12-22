@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeyForge — Key Visualizer &amp; Keystroke Overlay for OBS, Twitch &amp; YouTube</title>
+<meta name="description" content="KeyForge shows your keyboard keys, mouse clicks and APM live on stream. 26 keycap themes, WASD + full keyboard layouts, profiles per game and OBS chroma key / transparent Browser Source. Free forever, Pro 4.95€ one-time, no trial, no subscription.">
+<meta name="keywords" content="key visualizer, keystroke overlay, show keys on stream, OBS key overlay, WASD overlay, APM meter, keyboard overlay Twitch, mouse click visualizer, KeyForge">
+<link rel="canonical" href="https://yxvssef.com/keyforge/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="KeyForge — Every key. On stream.">
+<meta property="og:description" content="Keys, clicks and APM live on stream. 26 keycap themes, OBS-ready, profiles per game. Free forever · Pro 4.95€ once · No trial, no subscription.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yxvssef.com/keyforge/">
+<meta property="og:site_name" content="yxvssef"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://yxvssef.com/keyforge/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KeyForge — WASD keycaps glowing over a stream overlay">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="KeyForge — Every key. On stream.">
+<meta name="twitter:description" content="Keystroke &amp; mouse overlay for OBS, Twitch and YouTube. 26 themes, APM, profiles. Free · Pro 4.95€ once.">
+<meta name="twitter:image" content="https://yxvssef.com/keyforge/og.png">
+<meta name="theme-color" content="#060913">
+<link rel="icon" href="../logo-mark.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://yxvssef.com/keyforge/#app","name":"KeyForge","alternateName":"Free Key Visualizer","url":"https://yxvssef.com/keyforge/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","description":"Keystroke and mouse overlay for streamers: animated key pills, WASD and full keyboard layouts, 26 keycap themes, APM meter, profiles per game and OBS chroma key / transparent Browser Source.","author":{"@type":"Person","name":"yxvssef","url":"https://yxvssef.com/"},"offers":[{"@type":"Offer","name":"KeyForge Free","price":"0","priceCurrency":"EUR","url":"https://github.com/yxvsef/free-key-visualizer"},{"@type":"Offer","name":"KeyForge Pro","price":"4.95","priceCurrency":"EUR","url":"https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s","description":"One-time payment, no trial, no subscription. All 26 themes, custom colors, keyboard layout, unlimited profiles and captions, OBS Browser Source, heatmap. Licence key by email, up to 3 devices."}],"featureList":["Animated keystroke pills","Mouse click and scroll visualization","26 keycap themes with procedural materials","WASD cluster and full keyboard layouts","APM meter and session stats","Profiles per game with auto-switch (Pro)","OBS chroma key and transparent Browser Source","Privacy mode and per-key blacklist","Local only, no telemetry"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"yxvssef","item":"https://yxvssef.com/"},{"@type":"ListItem","position":2,"name":"KeyForge","item":"https://yxvssef.com/keyforge/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is KeyForge?","acceptedAnswer":{"@type":"Answer","text":"KeyForge is a key visualizer: it shows your keyboard keys, shortcuts, mouse clicks and scroll live on stream as animated keycaps, so viewers can follow your inputs in games, coding sessions and tutorials. It works with OBS, Twitch, YouTube and TikTok LIVE."}},
+{"@type":"Question","name":"Is KeyForge free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free version is the real tool, forever: key and mouse overlay, animations, 8 themes including Realistic Black and Solid White, WASD layout, shortcut captions, profiles and OBS chroma key. No account and no watermark."}},
+{"@type":"Question","name":"How much is KeyForge Pro and is there a trial?","acceptedAnswer":{"@type":"Answer","text":"Pro is 4.95€, paid once via Polar — no subscription and no free trial. The free version is fully usable forever, so you know exactly what you are upgrading. Your licence key arrives by email, covers up to 3 devices and updates stay free."}},
+{"@type":"Question","name":"How do I add KeyForge to OBS?","acceptedAnswer":{"@type":"Answer","text":"Free: enable chroma key in the OBS tab, show the overlay, add a Window Capture in OBS and apply the Chroma Key filter. Pro: start the local Browser Source server and paste its 127.0.0.1 URL into an OBS Browser source for a truly transparent overlay."}},
+{"@type":"Question","name":"Does KeyForge send my keystrokes anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Keystrokes are processed locally on your PC — no telemetry and no uploads. The OBS Browser Source binds to 127.0.0.1 only. Network calls happen only for the Pro licence check and when you click Check for updates. A privacy mode can also mask letters and digits while you type passwords."}},
+{"@type":"Question","name":"What does Pro add over Free?","acceptedAnswer":{"@type":"Answer","text":"All 26 themes plus custom colors and Glass, Isometric and Realistic keycap finishes, the full keyboard + mouse layout, unlimited captions and profiles with auto-switch by game window, the transparent OBS Browser Source, cursor ripple, APM graph and key heatmap."}},
+{"@type":"Question","name":"Can I use different styles per game?","acceptedAnswer":{"@type":"Answer","text":"Yes. Profiles store theme, layout and animation per game. Press F9 to cycle them, or let Pro auto-switch when the foreground window matches. Styles can also be shared as one short export code."}}
+]}]}</script>
+<style>
+:root{--bg:#060913;--line:#ffffff1c;--txt:#f7f8ff;--mut:#aab6cf;--cy:#38bdf8;--ember:#fb923c;--gr:#2dd4bf;--vio:#818cf8;--grad:linear-gradient(92deg,#fdba74,#fb7185 42%,#a5b4fc 78%,#7dd3fc)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(900px 540px at 10% -10%,#9a341255,transparent 62%),radial-gradient(840px 520px at 94% 6%,#3730a355,transparent 60%),radial-gradient(760px 520px at 50% 108%,#0369a144,transparent 62%),#05060b;animation:aurora 14s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-2;opacity:.32;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 0,#000 25%,transparent 78%);animation:gridmove 18s linear infinite}
+@keyframes aurora{to{filter:hue-rotate(24deg);transform:scale(1.06) translateY(18px)}}
+@keyframes gridmove{to{background-position:54px 54px,54px 54px}}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:10px}
+::selection{background:#ea580c;color:#fff}.wrap{width:min(1220px,92%);margin:auto}.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;color:#000;padding:10px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:var(--grad);box-shadow:0 0 18px #fb923c}
+header{position:fixed;top:14px;left:0;right:0;z-index:50}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 14px 11px 18px;border:1px solid var(--line);border-radius:999px;background:#070912b8;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0009}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:1.22rem;letter-spacing:-.04em;white-space:nowrap}.mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#ea580c,#db2777,#4f46e5);font-size:.78rem;box-shadow:0 0 24px #fb923c66;animation:markspin 7s ease-in-out infinite}.brand b{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 5s linear infinite}
+@keyframes markspin{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) scale(1.06)}}
+@keyframes gradmove{to{background-position:220% 0}}
+.links{display:flex;gap:22px;color:#cbd5e1;font-weight:650}.links a{position:relative;padding:5px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:right;transition:transform .35s}.links a:hover{color:#fff}.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;overflow:hidden;border:1px solid var(--line);background:#ffffff0d;color:#fff;padding:12px 20px;border-radius:999px;font-weight:850;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;min-height:44px}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff45,transparent 70%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover{transform:translateY(-2px);border-color:#fdba7488;box-shadow:0 14px 38px #ea580c44}.btn:hover:before{transform:translateX(130%)}
+.btn.primary{border:0;background:linear-gradient(92deg,#ea580c,#db2777,#4f46e5,#0284c7);background-size:220% 100%;animation:gradmove 5s linear infinite;box-shadow:0 14px 42px #db277755}
+.langbtn{border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;min-height:44px}.langbtn:hover{border-color:var(--ember)}
+.hero{position:relative;padding:150px 0 70px;overflow:hidden}
+.floatkey{position:absolute;display:grid;place-items:center;border:1px solid #ffffff2a;border-bottom-width:6px;border-radius:16px;background:linear-gradient(160deg,#ffffff1c,#ffffff05);backdrop-filter:blur(6px);font-weight:950;color:#e2e8f0;box-shadow:0 24px 50px #0008;animation:floaty 6s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes floaty{0%,100%{translate:0 0;rotate:var(--r,0deg)}50%{translate:0 -18px;rotate:calc(var(--r,0deg) + 4deg)}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #fdba7466;border-radius:999px;background:#43140766;color:#fed7aa;font-weight:800;font-size:.86rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#fb923c;box-shadow:0 0 0 0 #fb923c88;animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 11px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(3.4rem,7.6vw,6.8rem);line-height:.9;letter-spacing:-.07em;margin:22px 0 20px;text-transform:uppercase}
+h1 .line{display:block;overflow:hidden}h1 .line>span{display:block;animation:rise .95s cubic-bezier(.2,.8,.2,1) both}h1 .line:nth-child(2)>span{animation-delay:.12s}h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
+.grad{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 5s linear infinite}
+.outline{color:transparent;-webkit-text-stroke:2px #e2e8f0}
+.lead{font-size:clamp(1.05rem,2vw,1.28rem);color:#c2cce0;max-width:600px;margin:0 0 28px}.lead strong{color:#fff}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.actions .btn{padding:15px 24px;font-size:1rem}
+.fine{color:var(--mut);font-size:.9rem}.hero .fine{margin-top:16px}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:36px}.stat b{display:block;font-size:1.65rem;letter-spacing:-.04em}.stat span{color:var(--mut);font-size:.86rem}
+/* live demo */
+.demowrap{position:relative;padding:2px;border-radius:30px;background:conic-gradient(from var(--a,0deg),#ea580c,#db2777,#4f46e5,#22d3ee,#ea580c);animation:bordermove 6s linear infinite;box-shadow:0 34px 90px #000b}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes bordermove{to{--a:360deg}}
+.demo{--demo-bg:#0b1020;--key-bg:#161d33;--key-fg:#e8f6ff;--accent:#22d3ee;--mod-bg:#7c3aed;--key-bord:#22d3ee;border-radius:28px;background:#080b16f5;overflow:hidden;transition:background .4s}
+.demohead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.windowdots{display:flex;gap:7px}.windowdots i{width:10px;height:10px;border-radius:50%;background:#f87171}.windowdots i:nth-child(2){background:#fbbf24}.windowdots i:nth-child(3){background:#34d399}
+.demohead b{letter-spacing:-.02em}.livepill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:#7f1d1d88;color:#fecaca;font-weight:900;font-size:.78rem;letter-spacing:.08em}
+.livepill i{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pulse 1.4s infinite}
+.stage{position:relative;min-height:340px;cursor:pointer;overflow:hidden;background:radial-gradient(560px 300px at 72% 12%,#7c3aed55,transparent 65%),radial-gradient(520px 320px at 12% 88%,#0369a155,transparent 65%),linear-gradient(160deg,#131a33,var(--demo-bg) 62%);transition:background .4s;touch-action:manipulation}
+.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 82%)}
+.crosshair{position:absolute;left:50%;top:42%;width:54px;height:54px;transform:translate(-50%,-50%);border:2px solid #ffffff55;border-radius:50%;pointer-events:none}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#ffffff77}.crosshair:before{left:50%;top:-12px;width:2px;height:74px}.crosshair:after{top:50%;left:-12px;height:2px;width:74px}
+.crosshair i{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.hint{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:#00000066;backdrop-filter:blur(8px);font-weight:800;font-size:.9rem;white-space:nowrap;animation:hintbob 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes hintbob{50%{transform:translate(-50%,5px)}}
+.pills{position:absolute;left:0;right:0;bottom:104px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:0 16px;pointer-events:none;min-height:58px;align-items:flex-end}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid var(--key-bord);border-bottom-width:5px;border-radius:14px;background:var(--key-bg);color:var(--key-fg);font-weight:950;font-size:1.02rem;box-shadow:0 16px 34px #000a,0 0 22px #00000000;animation:pillin .32s cubic-bezier(.2,1.6,.3,1) both;transition:opacity .45s,transform .45s}
+.pill.mod{background:var(--mod-bg);color:#fff}.pill .cap{font-size:.78rem;font-weight:800;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+.pill.out{opacity:0;transform:translateY(14px) scale(.92)}
+@keyframes pillin{from{opacity:0;transform:translateY(26px) scale(.7) rotate(-4deg)}}
+.ripple{position:absolute;width:14px;height:14px;border:3px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:ripple .65s ease-out both}
+@keyframes ripple{to{width:92px;height:92px;opacity:0}}
+.cluster{position:absolute;left:18px;bottom:16px;display:grid;grid-template-columns:repeat(3,46px);gap:6px}
+.cluster i,.mouseviz i{display:grid;place-items:center;height:46px;border:1px solid var(--key-bord);border-bottom-width:5px;border-radius:12px;background:var(--key-bg);color:var(--key-fg);font-style:normal;font-weight:950;transition:transform .08s,background .08s,box-shadow .08s}
+.cluster .spacer{visibility:hidden}.cluster .widekey{grid-column:1/-1;height:34px;font-size:.8rem;letter-spacing:.14em}
+.cluster i.on,.mouseviz i.on{transform:translateY(4px);border-bottom-width:1px;background:var(--accent);color:#0b1020;box-shadow:0 0 26px var(--accent)}
+.mouseviz{position:absolute;right:18px;bottom:16px;display:grid;grid-template-columns:repeat(3,42px);gap:6px}
+.mouseviz i{height:52px;border-radius:14px 14px 20px 20px;font-size:.72rem}.mouseviz .wheel{height:52px}
+.apmbox{position:absolute;right:18px;top:56px;text-align:right;pointer-events:none}
+.apmbox b{font-size:2rem;letter-spacing:-.04em;line-height:1;text-shadow:0 4px 24px #000}
+.apmbox span{display:block;color:#cbd5e1;font-size:.74rem;font-weight:900;letter-spacing:.16em}
+.apmbar{width:132px;height:8px;margin:8px 0 0 auto;border-radius:99px;background:#ffffff22;overflow:hidden}
+.apmbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#a78bfa,#fb7185,#fb923c);transition:width .35s}
+.demofoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+.demofoot .btn{padding:9px 16px;min-height:40px}
+.demofoot .meta{margin-left:auto;color:var(--mut);font-size:.9rem;font-weight:750}
+.demofoot .meta b{color:#fff}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#ffffff06;transform:rotate(-1deg) scale(1.02)}
+.track{display:flex;width:max-content;animation:marquee 26s linear infinite}.track span{padding:16px 24px;font-size:1.12rem;font-weight:950;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.track span:nth-child(even){color:transparent;-webkit-text-stroke:1px #cbd5e1}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:92px 0;position:relative}
+.kicker{color:var(--ember);font-weight:950;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+h2{font-size:clamp(2.4rem,5.4vw,4.5rem);line-height:.97;letter-spacing:-.06em;margin:12px 0 16px}
+.sub{color:var(--mut);font-size:1.08rem;max-width:720px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:27px;background:linear-gradient(155deg,#ffffff12,#ffffff04);transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-5px);border-color:#fdba7488;box-shadow:0 28px 70px #0009}
+.card h3{font-size:1.42rem;margin:15px 0 8px;letter-spacing:-.03em}.card p{color:var(--mut);margin:0}
+.icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#ea580c44,#4f46e544);border:1px solid #ffffff22;font-size:1.6rem;animation:iconfloat 3.6s ease-in-out infinite}
+.card:nth-child(even) .icon{animation-delay:-1.7s}@keyframes iconfloat{50%{transform:translateY(-6px) rotate(-4deg)}}
+.tag{display:inline-block;margin-top:16px;padding:5px 11px;border-radius:999px;border:1px solid #6ee7b755;background:#064e3b44;color:#a7f3d0;font-weight:850;font-size:.8rem}
+.tag.pro{border-color:#fdba7466;background:#43140766;color:#fed7aa}
+/* themes */
+.themegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.themecard{position:relative;text-align:left;border:1px solid var(--line);border-radius:22px;padding:18px;background:linear-gradient(155deg,#ffffff0e,#ffffff03);cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;display:grid;gap:5px}
+.themecard:hover{transform:translateY(-4px) rotate(-.5deg);border-color:var(--tacc);box-shadow:0 22px 50px #0009}
+.themecard.sel{border-color:var(--tacc);box-shadow:0 0 0 2px var(--tacc),0 22px 50px #0009}
+.tkeys{display:flex;gap:7px;padding:12px;border-radius:14px;background:var(--tbg);margin-bottom:9px}
+.tkeys i{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--tbord);border-bottom-width:5px;border-radius:10px;background:var(--tkbg);color:var(--tkfg);font-style:normal;font-weight:950;transition:transform .15s}
+.themecard:hover .tkeys i{transform:translateY(3px)}.themecard:hover .tkeys i:nth-child(2){transition-delay:.05s}.themecard:hover .tkeys i:nth-child(3){transition-delay:.1s}
+.tkeys i.mod{background:var(--tmod);color:#fff}
+.tname{font-weight:950;font-size:1.04rem;letter-spacing:-.02em}.tmat{color:var(--mut);font-size:.82rem;text-transform:capitalize}
+.tbadge{position:absolute;top:14px;right:14px;padding:4px 9px;border-radius:999px;font-size:.72rem;font-weight:900}
+.tbadge.free{background:#064e3b88;color:#a7f3d0}.tbadge.pro{background:linear-gradient(92deg,#ea580c,#db2777);color:#fff}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:26px;padding:26px;background:linear-gradient(155deg,#ffffff10,#ffffff04)}
+.step .no{font-size:2.7rem;font-weight:950;color:transparent;-webkit-text-stroke:1px #fdba7488}
+.step h3{margin:10px 0 8px}.step p{color:var(--mut);margin:0}.step code{background:#00000066;border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.86em;color:#a5f3fc;word-break:break-all}
+/* pricing */
+.pricegrid{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:start}
+.pricecard{border:1px solid var(--line);border-radius:30px;padding:clamp(24px,3.4vw,38px);background:linear-gradient(155deg,#ffffff10,#ffffff03)}
+.pricecard.pro{position:relative;border:0;background:linear-gradient(#0d1020,#0d1020) padding-box,linear-gradient(135deg,#ea580c,#db2777,#4f46e5,#22d3ee) border-box;border:2px solid transparent;box-shadow:0 34px 90px #000a}
+.pricecard h3{font-size:1.5rem;margin:0 0 6px}.amount{font-size:clamp(2.8rem,5vw,4rem);font-weight:950;letter-spacing:-.05em;line-height:1;margin:14px 0 6px}
+.amount small{font-size:1rem;color:var(--mut);font-weight:800;letter-spacing:0}
+.notrial{display:inline-block;padding:6px 12px;border-radius:999px;background:#43140788;border:1px solid #fdba7466;color:#fed7aa;font-weight:900;font-size:.85rem;margin:8px 0 4px}
+.checklist{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;color:#dbeafe}
+.checklist li:before{content:"✓ ";color:var(--gr);font-weight:950}
+.checklist li.no{color:var(--mut)}.checklist li.no:before{content:"— ";color:var(--mut)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:26px;background:#ffffff05;margin-top:22px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+caption{text-align:left;padding:20px 22px 6px;font-weight:950;font-size:1.15rem}
+th,td{padding:15px 22px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:1.05rem}tbody th{font-weight:800;color:#e2e8f0;width:42%}
+td{color:var(--mut)}td b{color:#fff}.yes{color:#6ee7b7;font-weight:950}.no{color:#64748b}
+.faq{display:grid;gap:12px;max-width:920px}
+.faq details{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:#ffffff07;transition:border-color .3s}
+.faq details[open]{border-color:#fdba7466}
+.faq summary{cursor:pointer;font-weight:950;font-size:1.05rem}.faq p{color:var(--mut);margin:12px 0 0}
+.finalcta{text-align:center;border:1px solid var(--line);border-radius:36px;padding:clamp(38px,6vw,72px);background:radial-gradient(640px 320px at 50% -10%,#ea580c44,transparent 65%),linear-gradient(155deg,#ffffff10,#ffffff03);overflow:hidden;position:relative}
+.finalcta h2{margin-top:0}.finalcta .actions{justify-content:center}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:#a5f3fc;font-weight:800}
+.toast{position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,80px);background:#fff;color:#111;padding:12px 19px;border-radius:999px;font-weight:950;transition:transform .4s cubic-bezier(.2,1.4,.3,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){.hero-grid{grid-template-columns:1fr}.themegrid{grid-template-columns:repeat(3,1fr)}.grid,.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.links{display:none}.pricegrid{grid-template-columns:1fr}.themegrid{grid-template-columns:repeat(2,1fr)}header{left:3%;right:3%}.hero{padding-top:126px}.floatkey{display:none}}
+@media(max-width:560px){.grid,.steps{grid-template-columns:1fr}.themegrid{grid-template-columns:1fr 1fr;gap:10px}.themecard{padding:13px}.tkeys i{width:32px;height:32px}section{padding:66px 0}.stage{min-height:380px}.pills{bottom:118px}.cluster{grid-template-columns:repeat(3,40px)}.cluster i{height:40px}.mouseviz{grid-template-columns:repeat(3,36px)}.hint{font-size:.8rem;max-width:94%}.apmbox{top:52px}.brand{font-size:1.05rem}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001s!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body><a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a><div id="progress"></div>
+<header><div class="wrap nav">
+<a class="brand" href="../" aria-label="yxvssef home"><span class="mark">YX</span><span>Key<b>Forge</b></span></a>
+<nav class="links" aria-label="KeyForge">
+<a href="#demo" data-es="Demo en vivo">Live demo</a><a href="#themes" data-es="Temas">Themes</a><a href="#obs">OBS</a><a href="#pricing" data-es="Precios">Pricing</a><a href="#faq">FAQ</a>
+</nav>
+<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer" data-es="Descargar gratis ↓">Get it free ↓</a>
+<button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español">ES</button>
+</div></header>
+
+<main id="main">
+<div class="hero">
+<span class="floatkey" style="--r:-8deg;left:3%;top:18%;width:74px;height:74px;font-size:1.6rem">W</span>
+<span class="floatkey" style="--r:7deg;left:7%;bottom:12%;width:58px;height:58px;animation-delay:-2s">A</span>
+<span class="floatkey" style="--r:-5deg;right:4%;top:14%;width:64px;height:64px;font-size:1.3rem;animation-delay:-1.2s">⌃</span>
+<span class="floatkey" style="--r:9deg;right:8%;bottom:8%;width:54px;height:54px;animation-delay:-3.4s">⇧</span>
+<span class="floatkey" style="--r:-11deg;left:44%;top:9%;width:48px;height:48px;animation-delay:-4.2s">S</span>
+<div class="wrap hero-grid">
+<div>
+<span class="badge"><span class="dot"></span> <span data-es="Visualizador de teclas para OBS · Twitch · YouTube · TikTok LIVE">Key visualizer for OBS · Twitch · YouTube · TikTok LIVE</span></span>
+<h1><span class="line"><span>KeyForge</span></span><span class="line"><span class="outline" data-es="Cada tecla.">Every key.</span></span><span class="line"><span class="grad" data-es="En directo.">On stream.</span></span></h1>
+<p class="lead"><span data-es="Muestra tus">Show your</span> <strong data-es="teclas, clics y APM en directo">keys, clicks and APM live</strong> <span data-es="como keycaps animadas que tu audiencia entiende al instante. 26 temas con materiales reales, perfiles por juego y OBS listo en minutos — sin telemetría y casi sin RAM junto al juego.">as animated keycaps your viewers read at a glance. 26 themes with real keycap materials, profiles per game and OBS ready in minutes — no telemetry, almost no RAM next to your game.</span></p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer"><span data-es="Descargar gratis en GitHub">Download free on GitHub</span> ↓</a>
+<a class="btn" href="https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s"><span data-es="Pro · 4,95 € una vez">Pro · 4.95€ once</span> ★</a>
+</div>
+<p class="fine" data-es="Gratis para siempre, sin marca de agua. Pro es un pago único: sin suscripción y sin prueba gratuita — la versión gratis ya es la herramienta real.">Free forever, no watermark. Pro is one payment: no subscription and no free trial — the free version is already the real tool.</p>
+<div class="stats">
+<div class="stat"><b><span data-count="26">26</span></b><span data-es="temas keycap">keycap themes</span></div>
+<div class="stat"><b><span data-count="3">3</span></b><span data-es="layouts: pills · WASD · teclado">layouts: pills · WASD · keyboard</span></div>
+<div class="stat"><b>APM</b><span data-es="medidor + estadísticas">meter + session stats</span></div>
+<div class="stat"><b>0</b><span data-es="telemetría · todo local">telemetry · all local</span></div>
+</div>
+</div>
+
+<div class="demowrap reveal in" id="demo">
+<div class="demo" id="demoBox">
+<div class="demohead"><span class="windowdots" aria-hidden="true"><i></i><i></i><i></i></span><b>OBS — KeyForge</b><span class="livepill"><i></i>LIVE</span></div>
+<div class="stage" id="stage" role="application" aria-label="Live KeyForge demo. Type on your keyboard or click here to see keys appear." data-es-aria="Demo en vivo de KeyForge. Teclea o haz clic aquí para ver las teclas.">
+<div class="crosshair" aria-hidden="true"><i></i></div>
+<p class="hint" id="hint" data-es="⌨ Teclea ahora — o haz clic y usa la rueda aquí">⌨ Type now — or click &amp; scroll in here</p>
+<div class="apmbox" aria-hidden="true"><b id="apm">0</b><span>APM</span><div class="apmbar"><i id="apmBar"></i></div></div>
+<div class="pills" id="pills" aria-live="polite"></div>
+<div class="cluster" aria-hidden="true">
+<span class="spacer"></span><i data-code="KeyW">W</i><span class="spacer"></span>
+<i data-code="KeyA">A</i><i data-code="KeyS">S</i><i data-code="KeyD">D</i>
+<i class="widekey" data-code="Space">SPACE</i>
+</div>
+<div class="mouseviz" aria-hidden="true"><i data-mouse="0">LMB</i><i class="wheel" data-mouse="1">MMB</i><i data-mouse="2">RMB</i></div>
+</div>
+<div class="demofoot">
+<button class="btn primary" id="autoBtn" type="button" aria-pressed="true">⏸ <span data-es="Pausar demo">Pause demo</span></button>
+<button class="btn" id="clearBtn" type="button" data-es="Limpiar">Clear</button>
+<span class="meta"><span data-es="Tema">Theme</span>: <b id="themeName">Neon</b> · <span data-es="Teclas">Keys</span>: <b id="keyCount">0</b></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+<span>WASD ✦</span><span>Ctrl+S = Save ✦</span><span>OBS Browser Source ✦</span><span>26 themes ✦</span><span>APM meter ✦</span><span>Profiles per game ✦</span><span>Privacy mode ✦</span><span>No telemetry ✦</span>
+<span>WASD ✦</span><span>Ctrl+S = Save ✦</span><span>OBS Browser Source ✦</span><span>26 themes ✦</span><span>APM meter ✦</span><span>Profiles per game ✦</span><span>Privacy mode ✦</span><span>No telemetry ✦</span>
+</div></div>
+
+<section id="features" class="wrap">
+<p class="kicker reveal" data-es="Por qué KeyForge">Why KeyForge</p>
+<h2 class="reveal"><span data-es="Tu audiencia ve">Viewers see</span><br><span class="grad" data-es="exactamente lo que haces.">exactly what you do.</span></h2>
+<p class="sub reveal" data-es="Para speedruns, FPS, programación en directo y tutoriales: cada entrada aparece como una keycap animada, con su nombre cuando es un atajo.">For speedruns, FPS, live coding and tutorials: every input lands as an animated keycap, named when it is a shortcut.</p>
+<div class="grid">
+<article class="card reveal"><div class="icon">⌨</div><h3 data-es="Teclas y atajos animados">Animated keys &amp; shortcuts</h3><p data-es="Pills con entrada Pop, Slide, Fade o Bounce y salida suave. Ctrl+S se lee «Save», no un jeroglífico.">Pills with Pop, Slide, Fade or Bounce entry and a smooth fade-out. Ctrl+S reads “Save”, not hieroglyphics.</p><span class="tag" data-es="Gratis">Free</span></article>
+<article class="card reveal" style="--d:.06s"><div class="icon">🖱</div><h3 data-es="Ratón completo">Full mouse viz</h3><p data-es="Clic izquierdo, derecho, central, botones laterales y rueda — con ripple del cursor en Pro.">Left, right, middle and side buttons plus scroll — with a cursor ripple in Pro.</p><span class="tag" data-es="Gratis">Free</span></article>
+<article class="card reveal" style="--d:.12s"><div class="icon">🎬</div><h3 data-es="OBS sin fricción">OBS, zero friction</h3><p data-es="Chroma key verde gratis, o Browser Source transparente servido en local con Pro. Sin plugins raros.">Free green chroma key, or a transparent local Browser Source with Pro. No weird plugins.</p><span class="tag pro">Chroma Free · Browser Pro ★</span></article>
+<article class="card reveal"><div class="icon">⚡</div><h3 data-es="APM y estadísticas">APM &amp; stats</h3><p data-es="Acciones por minuto en vivo, teclas más usadas y mapa de calor de tu sesión.">Live actions per minute, top keys and a heatmap of your session.</p><span class="tag" data-es="APM gratis · heatmap Pro ★">APM free · heatmap Pro ★</span></article>
+<article class="card reveal" style="--d:.06s"><div class="icon">🎮</div><h3 data-es="Perfiles por juego">Profiles per game</h3><p data-es="Tema, layout y animación por juego. F9 para cambiar, o auto-switch por ventana en Pro.">Theme, layout and animation per game. F9 to cycle, or auto-switch by window in Pro.</p><span class="tag" data-es="2 gratis · ilimitados Pro ★">2 free · unlimited Pro ★</span></article>
+<article class="card reveal" style="--d:.12s"><div class="icon">🔒</div><h3 data-es="Privado por diseño">Private by design</h3><p data-es="Todo se procesa en tu PC: sin telemetría ni subidas. Modo privacidad que enmascara letras y dígitos, y blacklist por tecla.">Everything runs on your PC: no telemetry, no uploads. Privacy mode masks letters and digits, plus a per-key blacklist.</p><span class="tag" data-es="Gratis">Free</span></article>
+</div>
+</section>
+
+<section id="themes" class="wrap">
+<p class="kicker reveal" data-es="26 temas · 8 gratis">26 themes · 8 free</p>
+<h2 class="reveal"><span data-es="Keycaps de verdad,">Real keycaps,</span><br><span class="grad" data-es="no rectángulos tristes.">not sad rectangles.</span></h2>
+<p class="sub reveal" data-es="Madera de nogal, mármol, fibra de carbono, cristal, máquina de escribir… cada material se dibuja por código, sin imágenes. Toca un tema y míralo en la demo de arriba al instante.">Walnut wood, marble, carbon fiber, glass, typewriter… every material is drawn in code, zero image assets. Tap a theme and watch the demo above change instantly.</p>
+<div class="themegrid">
+<button type="button" class="themecard reveal" style="--d:0.00s;--tbg:#0b1020;--tkbg:#161d33;--tkfg:#e8f6ff;--tacc:#22d3ee;--tmod:#7c3aed;--tbord:#22d3ee" data-theme="Neon" data-bg="#0b1020" data-kbg="#161d33" data-kfg="#e8f6ff" data-acc="#22d3ee" data-mod="#7c3aed" data-bord="#22d3ee" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Neon</span><span class="tmat">flat</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.05s;--tbg:#111111;--tkbg:#1f1f1f;--tkfg:#f5f5f5;--tacc:#ffffff;--tmod:#333333;--tbord:#444444" data-theme="Minimal Dark" data-bg="#111111" data-kbg="#1f1f1f" data-kfg="#f5f5f5" data-acc="#ffffff" data-mod="#333333" data-bord="#444444" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Minimal Dark</span><span class="tmat">solid</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.10s;--tbg:#f4f4f5;--tkbg:#ffffff;--tkfg:#18181b;--tacc:#18181b;--tmod:#e4e4e7;--tbord:#d4d4d8" data-theme="Minimal Light" data-bg="#f4f4f5" data-kbg="#ffffff" data-kfg="#18181b" data-acc="#18181b" data-mod="#e4e4e7" data-bord="#d4d4d8" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Minimal Light</span><span class="tmat">solid</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.15s;--tbg:#1a0b16;--tkbg:#2b1230;--tkfg:#ffe4f1;--tacc:#ff4da6;--tmod:#ff4da6;--tbord:#ff8fc7" data-theme="Streamer Pink" data-bg="#1a0b16" data-kbg="#2b1230" data-kfg="#ffe4f1" data-acc="#ff4da6" data-mod="#ff4da6" data-bord="#ff8fc7" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Streamer Pink</span><span class="tmat">flat</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.20s;--tbg:#201408;--tkbg:#3a2410;--tkfg:#ffe9c4;--tacc:#ffb020;--tmod:#b45309;--tbord:#ffb020" data-theme="Retro" data-bg="#201408" data-kbg="#3a2410" data-kfg="#ffe9c4" data-acc="#ffb020" data-mod="#b45309" data-bord="#ffb020" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Retro</span><span class="tmat">vintage</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.25s;--tbg:#04121f;--tkbg:#0a2740;--tkfg:#dff4ff;--tacc:#38bdf8;--tmod:#0369a1;--tbord:#38bdf8" data-theme="Ocean" data-bg="#04121f" data-kbg="#0a2740" data-kfg="#dff4ff" data-acc="#38bdf8" data-mod="#0369a1" data-bord="#38bdf8" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Ocean</span><span class="tmat">glass</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.00s;--tbg:#0d0221;--tkbg:#1e0a3c;--tkfg:#f9f002;--tacc:#f9f002;--tmod:#ff2a6d;--tbord:#05d9e8" data-theme="Cyberpunk" data-bg="#0d0221" data-kbg="#1e0a3c" data-kfg="#f9f002" data-acc="#f9f002" data-mod="#ff2a6d" data-bord="#05d9e8" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Cyberpunk</span><span class="tmat">isometric</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.05s;--tbg:#1f0a12;--tkbg:#3b1226;--tkfg:#ffe8d6;--tacc:#ff7b54;--tmod:#c9184a;--tbord:#ffb26b" data-theme="Sunset" data-bg="#1f0a12" data-kbg="#3b1226" data-kfg="#ffe8d6" data-acc="#ff7b54" data-mod="#c9184a" data-bord="#ffb26b" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Sunset</span><span class="tmat">solid</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.10s;--tbg:#020a02;--tkbg:#062106;--tkfg:#b6ffb6;--tacc:#22ff66;--tmod:#14532d;--tbord:#22ff66" data-theme="Matrix" data-bg="#020a02" data-kbg="#062106" data-kfg="#b6ffb6" data-acc="#22ff66" data-mod="#14532d" data-bord="#22ff66" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Matrix</span><span class="tmat">carbon</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.15s;--tbg:#14100a;--tkbg:#26200f;--tkfg:#fff3d6;--tacc:#f5c542;--tmod:#92600a;--tbord:#f5c542" data-theme="Royal Gold" data-bg="#14100a" data-kbg="#26200f" data-kfg="#fff3d6" data-acc="#f5c542" data-mod="#92600a" data-bord="#f5c542" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Royal Gold</span><span class="tmat">metal</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.20s;--tbg:#eaf6ff;--tkbg:#ffffff;--tkfg:#0c4a6e;--tacc:#0284c7;--tmod:#bae6fd;--tbord:#7dd3fc" data-theme="Ice" data-bg="#eaf6ff" data-kbg="#ffffff" data-kfg="#0c4a6e" data-acc="#0284c7" data-mod="#bae6fd" data-bord="#7dd3fc" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Ice</span><span class="tmat">glass</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.25s;--tbg:#000000;--tkbg:#0a0a0a;--tkfg:#ffffff;--tacc:#ffffff;--tmod:#262626;--tbord:#525252" data-theme="Mono" data-bg="#000000" data-kbg="#0a0a0a" data-kfg="#ffffff" data-acc="#ffffff" data-mod="#262626" data-bord="#525252" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Mono</span><span class="tmat">solid</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.00s;--tbg:#0a0a0c;--tkbg:#232326;--tkfg:#f5f5f7;--tacc:#ffffff;--tmod:#17171a;--tbord:#3a3a40" data-theme="Realistic Black" data-bg="#0a0a0c" data-kbg="#232326" data-kfg="#f5f5f7" data-acc="#ffffff" data-mod="#17171a" data-bord="#3a3a40" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Realistic Black</span><span class="tmat">realistic</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.05s;--tbg:#bcd6f5;--tkbg:#ffffff;--tkfg:#111111;--tacc:#111111;--tmod:#ffffff;--tbord:#111111" data-theme="Solid White" data-bg="#bcd6f5" data-kbg="#ffffff" data-kfg="#111111" data-acc="#111111" data-mod="#ffffff" data-bord="#111111" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Solid White</span><span class="tmat">solid</span><span class="tbadge free" data-es="Gratis">Free</span></button>
+<button type="button" class="themecard reveal" style="--d:0.10s;--tbg:#0b2a6b;--tkbg:#dbeafe;--tkfg:#0f172a;--tacc:#93c5fd;--tmod:#bfdbfe;--tbord:#e0f2fe" data-theme="Glass Frost" data-bg="#0b2a6b" data-kbg="#dbeafe" data-kfg="#0f172a" data-acc="#93c5fd" data-mod="#bfdbfe" data-bord="#e0f2fe" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Glass Frost</span><span class="tmat">glass</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.15s;--tbg:#111827;--tkbg:#f8fafc;--tkfg:#111827;--tacc:#facc15;--tmod:#1f2937;--tbord:#0b1220" data-theme="Isometric" data-bg="#111827" data-kbg="#f8fafc" data-kfg="#111827" data-acc="#facc15" data-mod="#1f2937" data-bord="#0b1220" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Isometric</span><span class="tmat">isometric</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.20s;--tbg:#2b2118;--tkbg:#efe3c8;--tkfg:#4a3825;--tacc:#b7791f;--tmod:#e2d0aa;--tbord:#8a6d3b" data-theme="Vintage Cream" data-bg="#2b2118" data-kbg="#efe3c8" data-kfg="#4a3825" data-acc="#b7791f" data-mod="#e2d0aa" data-bord="#8a6d3b" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Vintage Cream</span><span class="tmat">vintage</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.25s;--tbg:#191410;--tkbg:#f3ead8;--tkfg:#2b2118;--tacc:#8c2f2f;--tmod:#2e2a26;--tbord:#111111" data-theme="Old Typewriter" data-bg="#191410" data-kbg="#f3ead8" data-kfg="#2b2118" data-acc="#8c2f2f" data-mod="#2e2a26" data-bord="#111111" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Old Typewriter</span><span class="tmat">typewriter</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.00s;--tbg:#3f3a33;--tkbg:#d8cfb8;--tkfg:#3b332a;--tacc:#a33b2e;--tmod:#c9b995;--tbord:#8d7f63" data-theme="1984 Beige" data-bg="#3f3a33" data-kbg="#d8cfb8" data-kfg="#3b332a" data-acc="#a33b2e" data-mod="#c9b995" data-bord="#8d7f63" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">1984 Beige</span><span class="tmat">vintage</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.05s;--tbg:#050505;--tkbg:#171717;--tkfg:#f5f5f5;--tacc:#22d3ee;--tmod:#262626;--tbord:#404040" data-theme="Carbon Fiber" data-bg="#050505" data-kbg="#171717" data-kfg="#f5f5f5" data-acc="#22d3ee" data-mod="#262626" data-bord="#404040" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Carbon Fiber</span><span class="tmat">carbon</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.10s;--tbg:#111827;--tkbg:#9ca3af;--tkfg:#111827;--tacc:#e5e7eb;--tmod:#6b7280;--tbord:#d1d5db" data-theme="Brushed Steel" data-bg="#111827" data-kbg="#9ca3af" data-kfg="#111827" data-acc="#e5e7eb" data-mod="#6b7280" data-bord="#d1d5db" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Brushed Steel</span><span class="tmat">metal</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.15s;--tbg:#1c1008;--tkbg:#7c4a21;--tkfg:#fff7ed;--tacc:#f59e0b;--tmod:#5b3413;--tbord:#3f240d" data-theme="Walnut Wood" data-bg="#1c1008" data-kbg="#7c4a21" data-kfg="#fff7ed" data-acc="#f59e0b" data-mod="#5b3413" data-bord="#3f240d" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Walnut Wood</span><span class="tmat">wood</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.20s;--tbg:#e5e7eb;--tkbg:#f9fafb;--tkfg:#374151;--tacc:#9ca3af;--tmod:#e5e7eb;--tbord:#9ca3af" data-theme="White Marble" data-bg="#e5e7eb" data-kbg="#f9fafb" data-kfg="#374151" data-acc="#9ca3af" data-mod="#e5e7eb" data-bord="#9ca3af" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">White Marble</span><span class="tmat">marble</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.25s;--tbg:#1f130c;--tkbg:#6b3f22;--tkfg:#ffedd5;--tacc:#d97706;--tmod:#4a2c17;--tbord:#2f1c0e" data-theme="Leather Brown" data-bg="#1f130c" data-kbg="#6b3f22" data-kfg="#ffedd5" data-acc="#d97706" data-mod="#4a2c17" data-bord="#2f1c0e" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">Leather Brown</span><span class="tmat">leather</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.00s;--tbg:#fdf2f8;--tkbg:#fbcfe8;--tkfg:#831843;--tacc:#38bdf8;--tmod:#bae6fd;--tbord:#f9a8d4" data-theme="PBT Pastel" data-bg="#fdf2f8" data-kbg="#fbcfe8" data-kfg="#831843" data-acc="#38bdf8" data-mod="#bae6fd" data-bord="#f9a8d4" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">PBT Pastel</span><span class="tmat">pastel</span><span class="tbadge pro">Pro ★</span></button>
+<button type="button" class="themecard reveal" style="--d:0.05s;--tbg:#0f172a;--tkbg:#334155;--tkfg:#f8fafc;--tacc:#f97316;--tmod:#1e293b;--tbord:#64748b" data-theme="SA Sculpted" data-bg="#0f172a" data-kbg="#334155" data-kfg="#f8fafc" data-acc="#f97316" data-mod="#1e293b" data-bord="#64748b" aria-pressed="false"><span class="tkeys" aria-hidden="true"><i>W</i><i class="mod">⌃</i><i>A</i></span><span class="tname">SA Sculpted</span><span class="tmat">realistic</span><span class="tbadge pro">Pro ★</span></button>
+</div>
+<p class="fine reveal" style="margin-top:20px" data-es="Acabado intercambiable sobre cualquier tema: Auto, Flat y Solid gratis; Glass, Isometric y Realistic en Pro, más colores personalizados y códigos para compartir tu estilo.">Swap the finish on any theme: Auto, Flat and Solid free; Glass, Isometric and Realistic in Pro, plus custom colors and share codes for your whole style.</p>
+</section>
+
+<section id="obs" class="wrap">
+<p class="kicker reveal" data-es="En OBS en 3 pasos">Into OBS in 3 steps</p>
+<h2 class="reveal" data-es="Directo en minutos.">Live in minutes.</h2>
+<div class="steps">
+<div class="step reveal"><span class="no">01</span><h3 data-es="Descarga y abre">Download &amp; open</h3><p><span data-es="Gratis desde">Free from</span> <a href="https://github.com/yxvsef/free-key-visualizer" style="color:#a5f3fc;font-weight:800">GitHub</a>. <span data-es="Cero dependencias obligatorias; F8 muestra u oculta el overlay.">Zero mandatory dependencies; F8 shows or hides the overlay.</span></p></div>
+<div class="step reveal" style="--d:.07s"><span class="no">02</span><h3 data-es="Elige tema y perfil">Pick theme &amp; profile</h3><p data-es="Un estilo por juego: tema, layout (pills, WASD o teclado completo) y animación. Comparte tu estilo con un código corto.">One style per game: theme, layout (pills, WASD or full keyboard) and animation. Share your style as one short code.</p></div>
+<div class="step reveal" style="--d:.14s"><span class="no">03</span><h3 data-es="Añádelo a OBS">Add it to OBS</h3><p><span data-es="Gratis: Window Capture + filtro Chroma Key. Pro: fuente Browser con">Free: Window Capture + Chroma Key filter. Pro: Browser source at</span> <code>http://127.0.0.1:8766/</code> <span data-es="(900×260, transparente, solo local).">(900×260, transparent, local only).</span></p></div>
+</div>
+</section>
+
+<section id="pricing" class="wrap">
+<p class="kicker reveal" data-es="Precios honestos">Honest pricing</p>
+<h2 class="reveal"><span data-es="Gratis de verdad.">Genuinely free.</span><br><span class="grad" data-es="Pro por 4,95 €, una vez.">Pro for 4.95€, once.</span></h2>
+<p class="sub reveal" data-es="Sin suscripción, sin prueba gratuita y sin funciones básicas secuestradas: Free ya es la herramienta completa para streamear. Pro compra profundidad, no visibilidad básica.">No subscription, no free trial and no basic features held hostage: Free is already the complete tool for streaming. Pro buys depth, not basic visibility.</p>
+<div class="pricegrid">
+<div class="pricecard reveal">
+<h3>KeyForge Free</h3>
+<div class="amount">0 € <small data-es="para siempre">forever</small></div>
+<p class="fine" data-es="Sin cuenta, sin marca de agua, código abierto (MIT).">No account, no watermark, open source (MIT).</p>
+<ul class="checklist">
+<li data-es="Overlay de teclas + ratón con animaciones">Key + mouse overlay with animations</li>
+<li data-es="8 temas, incluidos Realistic Black y Solid White">8 themes, incl. Realistic Black &amp; Solid White</li>
+<li data-es="Layouts pill trail y clúster WASD">Pill trail &amp; WASD cluster layouts</li>
+<li data-es="OBS chroma key · APM · modo privacidad">OBS chroma key · APM · privacy mode</li>
+<li data-es="10 captions de atajos · 2 perfiles">10 shortcut captions · 2 profiles</li>
+<li class="no" data-es="Sin Browser Source transparente">No transparent Browser Source</li>
+</ul>
+<a class="btn" href="https://github.com/yxvsef/free-key-visualizer" style="width:100%"><span data-es="Descargar gratis en GitHub">Download free on GitHub</span> ↓</a>
+</div>
+<div class="pricecard pro reveal" style="--d:.08s">
+<h3>KeyForge Pro ★</h3>
+<div class="amount">4,95 € <small data-es="pago único · sin suscripción">one-time · no subscription</small></div>
+<span class="notrial" data-es="Sin prueba gratuita — Free ya te enseña todo">No free trial — Free already shows you everything</span>
+<p class="fine" data-es="Clave de licencia por email vía Polar · hasta 3 dispositivos · funciona offline entre comprobaciones · actualizaciones gratis para siempre.">Licence key by email via Polar · up to 3 devices · works offline between checks · free updates forever.</p>
+<ul class="checklist">
+<li data-es="Los 26 temas + colores personalizados">All 26 themes + custom colors</li>
+<li data-es="Acabados Glass, Isometric y Realistic">Glass, Isometric &amp; Realistic finishes</li>
+<li data-es="Layout teclado completo + ratón">Full keyboard + mouse layout</li>
+<li data-es="OBS Browser Source transparente">Transparent OBS Browser Source</li>
+<li data-es="Perfiles y captions ilimitados + auto-switch por juego">Unlimited profiles &amp; captions + auto-switch per game</li>
+<li data-es="Ripple del cursor · gráfica APM · mapa de calor">Cursor ripple · APM graph · key heatmap</li>
+</ul>
+<a class="btn primary" href="https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s" style="width:100%"><span data-es="Conseguir Pro en Polar — 4,95 €">Get Pro on Polar — 4.95€</span> ★</a>
+</div>
+</div>
+
+<div class="tablewrap reveal">
+<table>
+<caption data-es="Free vs Pro, sin letra pequeña">Free vs Pro, no fine print</caption>
+<thead><tr><th scope="col" data-es="Función">Feature</th><th scope="col">Free</th><th scope="col">Pro ★ · 4,95 €</th></tr></thead>
+<tbody>
+<tr><th scope="row" data-es="Precio">Price</th><td><b>0 €</b> <span data-es="para siempre">forever</span></td><td><b>4,95 €</b> <span data-es="una vez, sin trial ni suscripción">once, no trial, no subscription</span></td></tr>
+<tr><th scope="row" data-es="Overlay teclas + ratón + rueda">Keys + mouse + scroll overlay</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><th scope="row" data-es="Temas keycap">Keycap themes</th><td><b>8</b></td><td><b>26</b> + <span data-es="colores personalizados">custom colors</span></td></tr>
+<tr><th scope="row" data-es="Acabados">Finishes</th><td>Auto · Flat · Solid</td><td>+ Glass · Isometric · Realistic</td></tr>
+<tr><th scope="row" data-es="Layouts">Layouts</th><td data-es="Pill trail · WASD">Pill trail · WASD</td><td>+ <span data-es="Teclado completo + ratón">Full keyboard + mouse</span></td></tr>
+<tr><th scope="row" data-es="OBS">OBS</th><td>Chroma key</td><td>+ Browser Source <span data-es="transparente">transparent</span></td></tr>
+<tr><th scope="row" data-es="Captions de atajos">Shortcut captions</th><td><b>10</b></td><td data-es="Ilimitadas">Unlimited</td></tr>
+<tr><th scope="row" data-es="Perfiles por juego">Profiles per game</th><td><b>2</b> (F9)</td><td><span data-es="Ilimitados + auto-switch">Unlimited + auto-switch</span></td></tr>
+<tr><th scope="row">APM</th><td data-es="Medidor en vivo">Live meter</td><td>+ <span data-es="gráfica y mapa de calor">graph &amp; heatmap</span></td></tr>
+<tr><th scope="row" data-es="Ripple del cursor">Cursor ripple</th><td class="no">—</td><td class="yes">✓</td></tr>
+<tr><th scope="row" data-es="Privacidad y blacklist">Privacy mode &amp; blacklist</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><th scope="row" data-es="Actualizaciones">Updates</th><td data-es="Gratis">Free</td><td data-es="Gratis, tu clave sigue valiendo">Free, your key keeps working</td></tr>
+<tr><th scope="row" data-es="Dispositivos">Devices</th><td>—</td><td data-es="Hasta 3, desactiva cuando quieras">Up to 3, deactivate anytime</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="faq" class="wrap">
+<p class="kicker reveal">FAQ</p>
+<h2 class="reveal" data-es="Preguntas directas.">Straight answers.</h2>
+<div class="faq reveal">
+<details><summary data-es="¿Qué es KeyForge?">What is KeyForge?</summary><p data-es="Un visualizador de teclas: muestra tu teclado, atajos, clics y rueda en directo como keycaps animadas, para que tu audiencia siga tus inputs en juegos, programación y tutoriales. Funciona con OBS, Twitch, YouTube y TikTok LIVE.">A key visualizer: it shows your keyboard, shortcuts, clicks and scroll live as animated keycaps, so viewers can follow your inputs in games, coding and tutorials. Works with OBS, Twitch, YouTube and TikTok LIVE.</p></details>
+<details><summary data-es="¿Es gratis de verdad?">Is it really free?</summary><p data-es="Sí. Free es la herramienta real, para siempre: overlay de teclas y ratón, animaciones, 8 temas (incluidos Realistic Black y Solid White), layout WASD, captions, perfiles y OBS chroma key. Sin cuenta y sin marca de agua.">Yes. Free is the real tool, forever: key and mouse overlay, animations, 8 themes (including Realistic Black and Solid White), WASD layout, captions, profiles and OBS chroma key. No account, no watermark.</p></details>
+<details><summary data-es="¿Cuánto cuesta Pro? ¿Hay prueba gratuita?">How much is Pro? Is there a trial?</summary><p data-es="Pro cuesta 4,95 € en un único pago vía Polar: sin suscripción y sin prueba gratuita. La versión gratis es completa para siempre, así que sabes exactamente qué mejoras. La clave llega por email, cubre hasta 3 dispositivos y las actualizaciones son gratis.">Pro is 4.95€ paid once via Polar — no subscription and no free trial. The free version is fully usable forever, so you know exactly what you are upgrading. Your key arrives by email, covers up to 3 devices and updates stay free.</p></details>
+<details><summary data-es="¿Cómo lo añado a OBS?">How do I add it to OBS?</summary><p data-es="Gratis: activa chroma key en la pestaña OBS, muestra el overlay, añade Window Capture en OBS y aplica el filtro Chroma Key. Pro: arranca el Browser Source local y pega su URL 127.0.0.1 en una fuente Browser para un overlay totalmente transparente.">Free: enable chroma key in the OBS tab, show the overlay, add a Window Capture in OBS and apply the Chroma Key filter. Pro: start the local Browser Source and paste its 127.0.0.1 URL into a Browser source for a truly transparent overlay.</p></details>
+<details><summary data-es="¿Mis teclas salen de mi PC?">Do my keystrokes leave my PC?</summary><p data-es="No. Todo se procesa en local: sin telemetría ni subidas, y el Browser Source escucha solo en 127.0.0.1. Solo hay red para comprobar la licencia Pro y cuando pulsas «Buscar actualizaciones». El modo privacidad enmascara letras y dígitos al escribir contraseñas.">No. Everything is processed locally — no telemetry, no uploads, and the Browser Source binds to 127.0.0.1 only. Network happens only for the Pro licence check and when you click Check for updates. Privacy mode masks letters and digits while you type passwords.</p></details>
+<details><summary data-es="¿Puedo usar un estilo por juego?">Can I use a style per game?</summary><p data-es="Sí. Cada perfil guarda tema, layout y animación. Pulsa F9 para rotarlos o deja que Pro cambie solo según la ventana en primer plano. Tu estilo también se comparte con un código corto de exportación.">Yes. Profiles store theme, layout and animation per game. Press F9 to cycle them, or let Pro auto-switch by foreground window. Styles also travel as one short share code.</p></details>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:10px">
+<div class="finalcta reveal">
+<h2><span data-es="Forge tus teclas.">Forge your keys.</span><br><span class="grad" data-es="Que se vean en directo.">Make them seen live.</span></h2>
+<p class="sub" style="margin-inline:auto" data-es="Descarga gratis, elige tema y entra en directo. Si quieres los 26 temas y el Browser Source transparente, Pro son 4,95 € una sola vez.">Download free, pick a theme and go live. Want all 26 themes and the transparent Browser Source? Pro is 4.95€, once.</p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer"><span data-es="Descargar gratis en GitHub">Download free on GitHub</span> ↓</a>
+<a class="btn" href="https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s"><span data-es="Pro en Polar — 4,95 €">Pro on Polar — 4.95€</span> ★</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+<span>KeyForge · <span data-es="hecho por">made by</span> <a href="../">yxvssef</a> · <a href="https://github.com/yxvsef/free-key-visualizer">GitHub</a> · <a href="https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s">Polar</a></span>
+<span data-es="Código abierto (MIT). Sin afiliación con ningún juego ni plataforma. Tus teclas nunca salen de tu PC.">Open source (MIT). Not affiliated with any game or platform. Your keystrokes never leave your PC.</span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ES/EN toggle (shared preference with yxvssef.com) */
+let LANG="en";try{LANG=localStorage.getItem("yx_lang")||((navigator.language||"en").startsWith("es")?"es":"en")}catch(e){}
+const esNodes=$$("[data-es]").map(el=>[el,el.textContent,el.dataset.es]);
+const esAria=$$("[data-es-aria]").map(el=>[el,el.getAttribute("aria-label"),el.dataset.esAria]);
+function setLang(l){LANG=l;document.documentElement.lang=l;try{localStorage.setItem("yx_lang",l)}catch(e){}
+ esNodes.forEach(([el,en,es])=>{el.textContent=l==="es"?es:en});
+ esAria.forEach(([el,en,es])=>el.setAttribute("aria-label",l==="es"?es:en));
+ const b=$("#langBtn");b.textContent=l==="es"?"EN":"ES";b.setAttribute("aria-label",l==="es"?"Switch to English":"Cambiar a español");
+ updateAutoBtn();}
+$("#langBtn").addEventListener("click",()=>setLang(LANG==="es"?"en":"es"));
+
+/* reveal + progress */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>{const h=document.documentElement;$("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+ const end=+e.target.dataset.count,t0=performance.now();
+ (function tick(t){const p=Math.min(1,(t-t0)/1100);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.6});
+$$("[data-count]").forEach(el=>cio.observe(el));
+
+/* toast */
+let toastT;function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2100)}
+
+/* ---- live demo ---- */
+const pillsBox=$("#pills"),stage=$("#stage"),demoBox=$("#demoBox");
+let keyTotal=0;const stamps=[];
+const CAPTIONS={"ctrl+s":"Save","ctrl+c":"Copy","ctrl+v":"Paste","ctrl+x":"Cut","ctrl+z":"Undo","ctrl+a":"Select all","ctrl+f":"Find","alt+tab":"Switch","ctrl+shift+p":"Palette","ctrl+shift+esc":"Task Mgr"};
+function labelFor(e){
+ const k=e.key;
+ if(k===" ")return"Space";if(k==="Control")return"Ctrl";if(k==="Shift")return"Shift";
+ if(k==="Alt")return"Alt";if(k==="Meta")return"Win";if(k==="Escape")return"Esc";
+ if(k==="ArrowUp")return"↑";if(k==="ArrowDown")return"↓";if(k==="ArrowLeft")return"←";if(k==="ArrowRight")return"→";
+ if(k.length===1)return k.toUpperCase();return k;}
+function addPill(label,opts={}){
+ while(pillsBox.children.length>=6)pillsBox.firstChild.remove();
+ const p=document.createElement("span");p.className="pill"+(opts.mod?" mod":"");
+ p.textContent=label;
+ if(opts.caption){const c=document.createElement("span");c.className="cap";c.textContent="= "+opts.caption;p.appendChild(c)}
+ pillsBox.appendChild(p);
+ setTimeout(()=>{p.classList.add("out");setTimeout(()=>p.remove(),480)},opts.linger||1600);}
+function bumpAPM(){
+ const now=Date.now();stamps.push(now);
+ while(stamps.length&&now-stamps[0]>60000)stamps.shift();
+ const apm=stamps.length;$("#apm").textContent=apm;
+ $("#apmBar").style.width=Math.min(100,apm/2.4)+"%";}
+setInterval(()=>{const now=Date.now();while(stamps.length&&now-stamps[0]>60000)stamps.shift();
+ $("#apm").textContent=stamps.length;$("#apmBar").style.width=Math.min(100,stamps.length/2.4)+"%"},2000);
+function pressCluster(code,on){const el=stage.querySelector('[data-code="'+code+'"]');if(el)el.classList.toggle("on",on)}
+function registerKey(label,code,combo,caption){
+ keyTotal++;$("#keyCount").textContent=keyTotal;bumpAPM();
+ addPill(combo||label,{mod:!!combo,caption:caption||(combo?CAPTIONS[combo.toLowerCase()]:null)});
+ if(code){pressCluster(code,true);setTimeout(()=>pressCluster(code,false),190)}}
+function demoVisible(){const r=stage.getBoundingClientRect();return r.bottom>80&&r.top<innerHeight-40}
+addEventListener("keydown",e=>{
+ if(e.metaKey&&e.key.toLowerCase()==="r")return;
+ if([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Tab"].includes(e.key)&&demoVisible())e.preventDefault();
+ if(e.repeat)return;
+ stopAuto(false);
+ const label=labelFor(e);
+ const mods=[];if(e.ctrlKey)mods.push("Ctrl");if(e.altKey)mods.push("Alt");if(e.shiftKey&&e.key.length>1)mods.push("Shift");
+ const isMod=["Ctrl","Shift","Alt","Win"].includes(label);
+ const combo=(!isMod&&mods.length)?mods.join("+")+"+"+label:null;
+ registerKey(label,e.code,combo);});
+addEventListener("keyup",e=>pressCluster(e.code,false));
+stage.addEventListener("contextmenu",e=>e.preventDefault());
+stage.addEventListener("pointerdown",e=>{
+ stopAuto(false);
+ const names=["LMB","MMB","RMB"];const name=names[e.button]||"MB"+(e.button+1);
+ keyTotal++;$("#keyCount").textContent=keyTotal;bumpAPM();
+ addPill(name,{mod:e.button===2});
+ const el=stage.querySelector('[data-mouse="'+e.button+'"]');
+ if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),200)}
+ const r=stage.getBoundingClientRect(),rip=document.createElement("span");
+ rip.className="ripple";rip.style.left=(e.clientX-r.left)+"px";rip.style.top=(e.clientY-r.top)+"px";
+ stage.appendChild(rip);setTimeout(()=>rip.remove(),700);});
+let wheelLock=0;
+stage.addEventListener("wheel",e=>{const now=Date.now();if(now-wheelLock<240)return;wheelLock=now;
+ stopAuto(false);keyTotal++;$("#keyCount").textContent=keyTotal;bumpAPM();
+ addPill(e.deltaY<0?"Scroll ↑":"Scroll ↓",{linger:900})},{passive:true});
+$("#clearBtn").addEventListener("click",()=>{pillsBox.innerHTML="";keyTotal=0;stamps.length=0;
+ $("#keyCount").textContent="0";$("#apm").textContent="0";$("#apmBar").style.width="0"});
+
+/* autoplay showreel */
+const SEQ=[["W","KeyW"],["W","KeyW"],["A","KeyA"],["Space","Space"],["D","KeyD"],["Shift",null],["W","KeyW"],["Ctrl+S",null,"Ctrl+S"],["G",null],["R",null],["Ctrl+C",null,"Ctrl+C"],["S","KeyS"],["Space","Space"]];
+let autoTimer=null,seqI=0;
+function autoStep(){const [label,code,combo]=SEQ[seqI++%SEQ.length];registerKey(label,code,combo)}
+function updateAutoBtn(){const b=$("#autoBtn");if(!b)return;
+ b.setAttribute("aria-pressed",autoTimer?"true":"false");
+ b.innerHTML=(autoTimer?"⏸ ":"▶ ")+"<span>"+(autoTimer?(LANG==="es"?"Pausar demo":"Pause demo"):(LANG==="es"?"Reproducir demo":"Play demo"))+"</span>"}
+function startAuto(){if(autoTimer||reduced)return;autoStep();autoTimer=setInterval(autoStep,620);updateAutoBtn()}
+function stopAuto(announce=true){if(!autoTimer)return;clearInterval(autoTimer);autoTimer=null;updateAutoBtn();
+ if(announce)toast(LANG==="es"?"Demo en tus manos ⌨":"Demo is yours ⌨")}
+$("#autoBtn").addEventListener("click",()=>autoTimer?stopAuto(false):startAuto());
+setLang(LANG);
+if(!reduced&&demoVisible())startAuto();else updateAutoBtn();
+
+/* theme picker -> live demo */
+function applyTheme(card,scroll){
+ const d=card.dataset;
+ demoBox.style.setProperty("--demo-bg",d.bg);demoBox.style.setProperty("--key-bg",d.kbg);
+ demoBox.style.setProperty("--key-fg",d.kfg);demoBox.style.setProperty("--accent",d.acc);
+ demoBox.style.setProperty("--mod-bg",d.mod);demoBox.style.setProperty("--key-bord",d.bord);
+ $("#themeName").textContent=d.theme;
+ $$(".themecard").forEach(c=>{c.classList.toggle("sel",c===card);c.setAttribute("aria-pressed",c===card?"true":"false")});
+ if(scroll){$("#demo").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  toast((LANG==="es"?"Tema aplicado: ":"Theme applied: ")+d.theme);
+  setTimeout(()=>{registerKey("W","KeyW");setTimeout(()=>registerKey("Space","Space"),260)},reduced?0:450)}}
+$$(".themecard").forEach(card=>card.addEventListener("click",()=>applyTheme(card,true)));
+const neon=document.querySelector('[data-theme="Neon"]');if(neon)applyTheme(neon,false);
+</script>
+</body></html>
