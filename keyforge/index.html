@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#060913">
 <link rel="icon" href="../logo-mark.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","@id":"https://yxvssef.com/keyforge/#app","name":"KeyForge","alternateName":"Free Key Visualizer","url":"https://yxvssef.com/keyforge/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","description":"Keystroke and mouse overlay for streamers: animated key pills, WASD and full keyboard layouts, 26 keycap themes, APM meter, profiles per game and OBS chroma key / transparent Browser Source.","author":{"@type":"Person","name":"yxvssef","url":"https://yxvssef.com/"},"offers":[{"@type":"Offer","name":"KeyForge Free","price":"0","priceCurrency":"EUR","url":"https://github.com/yxvsef/free-key-visualizer"},{"@type":"Offer","name":"KeyForge Pro","price":"4.95","priceCurrency":"EUR","url":"https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s","description":"One-time payment, no trial, no subscription. All 26 themes, custom colors, keyboard layout, unlimited profiles and captions, OBS Browser Source, heatmap. Licence key by email, up to 3 devices."}],"featureList":["Animated keystroke pills","Mouse click and scroll visualization","26 keycap themes with procedural materials","WASD cluster and full keyboard layouts","APM meter and session stats","Profiles per game with auto-switch (Pro)","OBS chroma key and transparent Browser Source","Privacy mode and per-key blacklist","Local only, no telemetry"]},
+{"@type":"SoftwareApplication","@id":"https://yxvssef.com/keyforge/#app","name":"KeyForge","alternateName":"Free Key Visualizer","url":"https://yxvssef.com/keyforge/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","description":"Keystroke and mouse overlay for streamers: animated key pills, WASD and full keyboard layouts, 26 keycap themes, APM meter, profiles per game and OBS chroma key / transparent Browser Source.","downloadUrl":"https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe","author":{"@type":"Person","name":"yxvssef","url":"https://yxvssef.com/"},"offers":[{"@type":"Offer","name":"KeyForge Free","price":"0","priceCurrency":"EUR","url":"https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe"},{"@type":"Offer","name":"KeyForge Pro","price":"4.95","priceCurrency":"EUR","url":"https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s","description":"One-time payment, no trial, no subscription. All 26 themes, custom colors, keyboard layout, unlimited profiles and captions, OBS Browser Source, heatmap. Licence key by email, up to 3 devices."}],"featureList":["Animated keystroke pills","Mouse click and scroll visualization","26 keycap themes with procedural materials","WASD cluster and full keyboard layouts","APM meter and session stats","Profiles per game with auto-switch (Pro)","OBS chroma key and transparent Browser Source","Privacy mode and per-key blacklist","Local only, no telemetry"]},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"yxvssef","item":"https://yxvssef.com/"},{"@type":"ListItem","position":2,"name":"KeyForge","item":"https://yxvssef.com/keyforge/"}]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is KeyForge?","acceptedAnswer":{"@type":"Answer","text":"KeyForge is a key visualizer: it shows your keyboard keys, shortcuts, mouse clicks and scroll live on stream as animated keycaps, so viewers can follow your inputs in games, coding sessions and tutorials. It works with OBS, Twitch, YouTube and TikTok LIVE."}},
@@ -27,7 +27,8 @@
 {"@type":"Question","name":"Does KeyForge send my keystrokes anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Keystrokes are processed locally on your PC — no telemetry and no uploads. The OBS Browser Source binds to 127.0.0.1 only. Network calls happen only for the Pro licence check and when you click Check for updates. A privacy mode can also mask letters and digits while you type passwords."}},
 {"@type":"Question","name":"What does Pro add over Free?","acceptedAnswer":{"@type":"Answer","text":"All 26 themes plus custom colors and Glass, Isometric and Realistic keycap finishes, the full keyboard + mouse layout, unlimited captions and profiles with auto-switch by game window, the transparent OBS Browser Source, cursor ripple, APM graph and key heatmap."}},
 {"@type":"Question","name":"Can I use different styles per game?","acceptedAnswer":{"@type":"Answer","text":"Yes. Profiles store theme, layout and animation per game. Press F9 to cycle them, or let Pro auto-switch when the foreground window matches. Styles can also be shared as one short export code."}}
-]}]}</script>
+]}]}
+</script>
 <style>
 :root{--bg:#060913;--line:#ffffff1c;--txt:#f7f8ff;--mut:#aab6cf;--cy:#38bdf8;--ember:#fb923c;--gr:#2dd4bf;--vio:#818cf8;--grad:linear-gradient(92deg,#fdba74,#fb7185 42%,#a5b4fc 78%,#7dd3fc)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
@@ -164,14 +165,21 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}
 @media(max-width:760px){.links{display:none}.pricegrid{grid-template-columns:1fr}.themegrid{grid-template-columns:repeat(2,1fr)}header{left:3%;right:3%}.hero{padding-top:126px}.floatkey{display:none}}
 @media(max-width:560px){.grid,.steps{grid-template-columns:1fr}.themegrid{grid-template-columns:1fr 1fr;gap:10px}.themecard{padding:13px}.tkeys i{width:32px;height:32px}section{padding:66px 0}.stage{min-height:380px}.pills{bottom:118px}.cluster{grid-template-columns:repeat(3,40px)}.cluster i{height:40px}.mouseviz{grid-template-columns:repeat(3,36px)}.hint{font-size:.8rem;max-width:94%}.apmbox{top:52px}.brand{font-size:1.05rem}.nav .btn{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001s!important}.reveal{opacity:1;transform:none}}
+
+/* falling keycaps rain (scroll-driven) */
+#keyrain{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.rainkey{position:absolute;top:-70px;display:grid;place-items:center;border:1px solid #ffffff33;border-bottom-width:5px;border-radius:12px;background:linear-gradient(160deg,#ffffff24,#ffffff08);backdrop-filter:blur(3px);font-weight:950;color:#e2e8f0;box-shadow:0 18px 38px #0007;will-change:transform,opacity}
+.rainkey.hot{background:linear-gradient(150deg,#ea580ccc,#db2777cc,#4f46e5cc);color:#fff;border-color:#ffffff55}
+.rainkey.cool{background:linear-gradient(150deg,#0369a1bb,#0f766ebb);color:#ecfeff}
+@media(max-width:760px){.rainkey{border-bottom-width:4px;border-radius:10px}}
 </style></head>
-<body><a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a><div id="progress"></div>
+<body><a class="skip" href="#main" data-es="Saltar al contenido">Skip to content</a><div id="progress"></div><div id="keyrain" aria-hidden="true"></div>
 <header><div class="wrap nav">
 <a class="brand" href="../" aria-label="yxvssef home"><span class="mark">YX</span><span>Key<b>Forge</b></span></a>
 <nav class="links" aria-label="KeyForge">
 <a href="#demo" data-es="Demo en vivo">Live demo</a><a href="#themes" data-es="Temas">Themes</a><a href="#obs">OBS</a><a href="#pricing" data-es="Precios">Pricing</a><a href="#faq">FAQ</a>
 </nav>
-<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer" data-es="Descargar gratis ↓">Get it free ↓</a>
+<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe" data-es="Descargar .exe gratis ↓">Download free .exe ↓</a>
 <button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español">ES</button>
 </div></header>
 
@@ -188,10 +196,10 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}
 <h1><span class="line"><span>KeyForge</span></span><span class="line"><span class="outline" data-es="Cada tecla.">Every key.</span></span><span class="line"><span class="grad" data-es="En directo.">On stream.</span></span></h1>
 <p class="lead"><span data-es="Muestra tus">Show your</span> <strong data-es="teclas, clics y APM en directo">keys, clicks and APM live</strong> <span data-es="como keycaps animadas que tu audiencia entiende al instante. 26 temas con materiales reales, perfiles por juego y OBS listo en minutos — sin telemetría y casi sin RAM junto al juego.">as animated keycaps your viewers read at a glance. 26 themes with real keycap materials, profiles per game and OBS ready in minutes — no telemetry, almost no RAM next to your game.</span></p>
 <div class="actions">
-<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer"><span data-es="Descargar gratis en GitHub">Download free on GitHub</span> ↓</a>
+<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe"><span data-es="Descargar .exe gratis (Windows)">Download free .exe (Windows)</span> ↓</a>
 <a class="btn" href="https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s"><span data-es="Pro · 4,95 € una vez">Pro · 4.95€ once</span> ★</a>
 </div>
-<p class="fine" data-es="Gratis para siempre, sin marca de agua. Pro es un pago único: sin suscripción y sin prueba gratuita — la versión gratis ya es la herramienta real.">Free forever, no watermark. Pro is one payment: no subscription and no free trial — the free version is already the real tool.</p>
+<p class="fine" data-es="Descarga directa del .exe para Windows, sin Python. Gratis para siempre, sin marca de agua. Pro es un pago único: sin suscripción y sin prueba gratuita — la versión gratis ya es la herramienta real.">Direct Windows .exe download, no Python needed. Free forever, no watermark. Pro is one payment: no subscription and no free trial — the free version is already the real tool.</p>
 <div class="stats">
 <div class="stat"><b><span data-count="26">26</span></b><span data-es="temas keycap">keycap themes</span></div>
 <div class="stat"><b><span data-count="3">3</span></b><span data-es="layouts: pills · WASD · teclado">layouts: pills · WASD · keyboard</span></div>
@@ -283,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}
 <p class="kicker reveal" data-es="En OBS en 3 pasos">Into OBS in 3 steps</p>
 <h2 class="reveal" data-es="Directo en minutos.">Live in minutes.</h2>
 <div class="steps">
-<div class="step reveal"><span class="no">01</span><h3 data-es="Descarga y abre">Download &amp; open</h3><p><span data-es="Gratis desde">Free from</span> <a href="https://github.com/yxvsef/free-key-visualizer" style="color:#a5f3fc;font-weight:800">GitHub</a>. <span data-es="Cero dependencias obligatorias; F8 muestra u oculta el overlay.">Zero mandatory dependencies; F8 shows or hides the overlay.</span></p></div>
+<div class="step reveal"><span class="no">01</span><h3 data-es="Descarga y abre">Download &amp; open</h3><p><a href="https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe" style="color:#a5f3fc;font-weight:800"><span data-es="Descarga KeyForge.exe">Download KeyForge.exe</span></a> <span data-es="y ábrelo: sin Python ni instalación. F8 muestra u oculta el overlay. Si Windows SmartScreen avisa (exe sin firmar), pulsa «Más información» → «Ejecutar de todas formas».">and open it: no Python, no install. F8 shows or hides the overlay. If Windows SmartScreen warns (unsigned exe), click “More info” → “Run anyway”.</span> <a href="https://github.com/yxvsef/free-key-visualizer" style="color:#a5f3fc;font-weight:700" data-es="Código fuente en GitHub">Source on GitHub</a></p></div>
 <div class="step reveal" style="--d:.07s"><span class="no">02</span><h3 data-es="Elige tema y perfil">Pick theme &amp; profile</h3><p data-es="Un estilo por juego: tema, layout (pills, WASD o teclado completo) y animación. Comparte tu estilo con un código corto.">One style per game: theme, layout (pills, WASD or full keyboard) and animation. Share your style as one short code.</p></div>
 <div class="step reveal" style="--d:.14s"><span class="no">03</span><h3 data-es="Añádelo a OBS">Add it to OBS</h3><p><span data-es="Gratis: Window Capture + filtro Chroma Key. Pro: fuente Browser con">Free: Window Capture + Chroma Key filter. Pro: Browser source at</span> <code>http://127.0.0.1:8766/</code> <span data-es="(900×260, transparente, solo local).">(900×260, transparent, local only).</span></p></div>
 </div>
@@ -306,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}
 <li data-es="10 captions de atajos · 2 perfiles">10 shortcut captions · 2 profiles</li>
 <li class="no" data-es="Sin Browser Source transparente">No transparent Browser Source</li>
 </ul>
-<a class="btn" href="https://github.com/yxvsef/free-key-visualizer" style="width:100%"><span data-es="Descargar gratis en GitHub">Download free on GitHub</span> ↓</a>
+<a class="btn" href="https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe" style="width:100%"><span data-es="Descargar .exe gratis (Windows)">Download free .exe (Windows)</span> ↓</a>
 </div>
 <div class="pricecard pro reveal" style="--d:.08s">
 <h3>KeyForge Pro ★</h3>
@@ -366,7 +374,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}
 <h2><span data-es="Forge tus teclas.">Forge your keys.</span><br><span class="grad" data-es="Que se vean en directo.">Make them seen live.</span></h2>
 <p class="sub" style="margin-inline:auto" data-es="Descarga gratis, elige tema y entra en directo. Si quieres los 26 temas y el Browser Source transparente, Pro son 4,95 € una sola vez.">Download free, pick a theme and go live. Want all 26 themes and the transparent Browser Source? Pro is 4.95€, once.</p>
 <div class="actions">
-<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer"><span data-es="Descargar gratis en GitHub">Download free on GitHub</span> ↓</a>
+<a class="btn primary" href="https://github.com/yxvsef/free-key-visualizer/releases/latest/download/KeyForge.exe"><span data-es="Descargar .exe gratis (Windows)">Download free .exe (Windows)</span> ↓</a>
 <a class="btn" href="https://buy.polar.sh/polar_cl_ggEeELrajDnb9587FBjAtKMaNoPMG0UVMlKxo4ZGw9s"><span data-es="Pro en Polar — 4,95 €">Pro on Polar — 4.95€</span> ★</a>
 </div>
 </div>
@@ -495,5 +503,59 @@ function applyTheme(card,scroll){
   setTimeout(()=>{registerKey("W","KeyW");setTimeout(()=>registerKey("Space","Space"),260)},reduced?0:450)}}
 $$(".themecard").forEach(card=>card.addEventListener("click",()=>applyTheme(card,true)));
 const neon=document.querySelector('[data-theme="Neon"]');if(neon)applyTheme(neon,false);
+
+/* ---- falling keycaps: rain driven by scroll ---- */
+(function(){
+ if(reduced)return;
+ const rain=$("#keyrain");if(!rain)return;
+ const GLYPHS=["W","A","S","D","Q","E","R","F","G","Space","Shift","Ctrl","⌃","⇧","↑","↓","←","→","1","2","3","LMB","APM","★"];
+ const mobile=matchMedia("(max-width:760px)").matches;
+ const MAX=mobile?14:30;let active=0;
+ function spawn(dir,boost){
+  if(active>=MAX||document.hidden)return;
+  const k=document.createElement("span");
+  k.className="rainkey"+(Math.random()<.22?" hot":Math.random()<.3?" cool":"");
+  k.textContent=GLYPHS[Math.random()*GLYPHS.length|0];
+  const size=(mobile?30:38)+Math.random()*(mobile?16:26);
+  const wide=k.textContent.length>2;
+  k.style.width=(wide?size*1.9:size)+"px";k.style.height=size+"px";
+  k.style.fontSize=(wide?size*.34:size*.46)+"px";
+  k.style.left=(Math.random()*96)+"vw";
+  rain.appendChild(k);active++;
+  const fall=innerHeight+160, drift=(Math.random()*160-80), rot=(Math.random()*260-130);
+  const dur=Math.max(1600,3400-boost*6)+Math.random()*1400;
+  const fromY=dir>0?-90:fall-70, toY=dir>0?fall-70:-90;
+  const anim=k.animate([
+   {transform:"translate(0,"+fromY+"px) rotate(0deg)",opacity:0},
+   {opacity:.92,offset:.12},
+   {opacity:.85,offset:.82},
+   {transform:"translate("+drift+"px,"+toY+"px) rotate("+rot+"deg)",opacity:0}
+  ],{duration:dur,easing:"cubic-bezier(.3,.6,.6,1)"});
+  anim.onfinish=()=>{k.remove();active--};
+ }
+ /* gentle opening shower */
+ for(let i=0;i<(mobile?5:9);i++)setTimeout(()=>spawn(1,0),250+i*190);
+ /* scroll: faster scroll = more keys; scroll up = keys float back up */
+ let lastY=scrollY,carry=0,ticking=false;
+ addEventListener("scroll",()=>{
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+   ticking=false;
+   const y=scrollY,delta=y-lastY;lastY=y;
+   /* parallax on hero floatkeys */
+   $$(".floatkey").forEach((el,i)=>{el.style.transform="translateY("+(y*(.05+i*.035))+"px)"});
+   if(!delta)return;
+   carry+=Math.abs(delta);
+   const n=Math.min(6,Math.floor(carry/90));
+   if(n>0){carry-=n*90;for(let i=0;i<n;i++)setTimeout(()=>spawn(delta>0?1:-1,Math.abs(delta)),i*70)}
+  });
+ },{passive:true});
+ /* click burst anywhere (not on links/buttons) */
+ addEventListener("pointerdown",e=>{
+  if(e.target.closest("a,button,summary,input,select,textarea"))return;
+  for(let i=0;i<3;i++)setTimeout(()=>spawn(1,120),i*80);
+ },{passive:true});
+})();
+
 </script>
 </body></html>
