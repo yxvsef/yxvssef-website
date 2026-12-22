@@ -1,6 +1,9 @@
 # yxvssef.com
 
-Fast visual portfolio + free tools + local smart AI search + bilingual SEO blog.
+Animated portfolio (particle hero, parallax cards, marquee, tilt/spotlight cards,
+scroll reveal, magnetic buttons) + free tools + local smart AI search + bilingual SEO blog.
+Service cards link to the quote form and preselect the chosen service
+(also via `?service=Web%20design#quote`). No external assets or AI APIs.
 
 ## Publish a blog article (easy)
 
