@@ -1,7 +1,18 @@
 # yxvssef.com
 
-Fast visual portfolio + free tools + local smart AI search (no external API, capped in-browser).
+Fast visual portfolio + free tools + local smart AI search + bilingual SEO blog.
 
-Files: `index.html`, `best-ai-tools.html`, `logo.svg`, `logo-mark.svg`, `robots.txt`, `sitemap.xml`.
+## Publish a blog article (easy)
 
-Publish free with GitHub Pages + custom domain `yxvssef.com`. SEO: canonical, OG, JSON-LD, sitemap, robots. Submit sitemap in Google Search Console.
+1. Copy `blog/posts/_template.md.txt` to `blog/posts/my-article.en.md` (and `.es.md` for Spanish).
+2. Fill title, slug, translation slug, date, category, description and body (Markdown: `## headings`, `- lists`, `**bold**`, `[links](/best-ai-tools.html)`).
+3. Commit/push the `.md` files to GitHub. The **Build blog** GitHub Action runs `blog/build.py`, generates the HTML pages, `blog/rss.xml` and `sitemap.xml`, and commits them back. GitHub Pages then deploys automatically.
+4. Local alternative: `python3 blog/build.py`.
+
+No CMS, no database, no monthly cost. Articles are plain Markdown in the repo, so they are portable and versioned. Publishing 3–10/day = adding 3–10 Markdown files (×2 with translation).
+
+## SEO
+
+Canonical, hreflang ES/EN, Open Graph, Article JSON-LD, RSS (`/blog/rss.xml`), sitemap and robots. Submit `https://yxvssef.com/sitemap.xml` in Google Search Console once HTTPS is live.
+
+Publish free with GitHub Pages + custom domain `yxvssef.com`.
