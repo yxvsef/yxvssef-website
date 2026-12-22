@@ -5,6 +5,8 @@ lang: es
 translation: best-ai-for-coding
 date: 2026-12-22
 category: IA para desarrolladores
+cover: /blog/covers/best-ai-coding.svg
+cover_alt: Portada original de yxvssef para IA de programación con revisión
 description: ¿Copilot, Cursor o un modelo de chat? Elige herramientas de IA para programar según tu flujo y tu código.
 ---
 Las IA para programar no son magia. Son juniors rápidos: geniales para borradores, peligrosas sin revisión.

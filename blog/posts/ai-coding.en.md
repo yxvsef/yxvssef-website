@@ -5,6 +5,8 @@ lang: en
 translation: mejor-ia-programar
 date: 2026-12-22
 category: AI for Developers
+cover: /blog/covers/best-ai-coding.svg
+cover_alt: Original yxvssef cover for AI coding tools with review
 description: Copilot, Cursor or a chat model? Choose AI coding tools by workflow, codebase size and review habits.
 ---
 AI coding tools are not magic. They are fast juniors: great at drafts, risky without review.

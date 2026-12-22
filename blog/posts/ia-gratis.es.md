@@ -5,6 +5,8 @@ lang: es
 translation: free-ai-tools-2026
 date: 2026-12-22
 category: Herramientas gratis
+cover: /blog/covers/free-ai-tools.svg
+cover_alt: Portada original de yxvssef para herramientas IA gratis útiles
 description: Herramientas IA y web gratis y útiles para CV, concentración, diseño y trabajo diario, sin humo.
 ---
 Gratis no significa inútil. Significa que debes probar antes de pagar.

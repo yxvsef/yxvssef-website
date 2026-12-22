@@ -5,6 +5,8 @@ lang: es
 translation: best-ai-2026
 date: 2026-12-22
 category: Guías IA
+cover: /blog/covers/best-ai-2026.svg
+cover_alt: Portada original de yxvssef para elegir la mejor IA según el trabajo
 description: No hay una única mejor IA en 2026. Elige según el trabajo: escribir, investigar, programar, imagen, vídeo o traducción.
 ---
 La respuesta honesta: **la mejor IA depende del trabajo**. Un modelo que escribe genial puede flojear investigando, y un asistente de código no sirve para vídeo.

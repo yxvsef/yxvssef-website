@@ -5,6 +5,8 @@ lang: en
 translation: herramientas-ia-gratis-2026
 date: 2026-12-22
 category: Free Tools
+cover: /blog/covers/free-ai-tools.svg
+cover_alt: Original yxvssef cover for useful free AI tools
 description: Useful free AI and web tools for CVs, focus, design and everyday work — no hype, no card required to start.
 ---
 Free does not mean useless. It means you should test before paying.
