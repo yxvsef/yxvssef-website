@@ -56,12 +56,31 @@ section{padding:92px 0;position:relative}.kicker{color:var(--cy);font-weight:950
 .bloggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.blogcard{min-height:300px;display:flex;flex-direction:column}.blogcard .art{height:118px;border-radius:20px;margin:-6px -6px 20px;background:radial-gradient(circle at 20% 20%,#f472b6aa,transparent 42%),radial-gradient(circle at 82% 25%,#22d3eeaa,transparent 45%),linear-gradient(135deg,#312e81,#164e63);background-size:180% 180%;animation:artmove 7s ease-in-out infinite alternate}.blogcard:nth-child(2) .art{animation-delay:-2s}.blogcard:nth-child(3) .art{animation-delay:-4s}@keyframes artmove{to{background-position:100% 100%}}.blogcard .go{margin-top:auto}.langs{color:#a5f3fc;font-weight:850;font-size:.86rem}
 .quotebox{border:1px solid var(--line);border-radius:34px;padding:clamp(24px,4vw,48px);background:linear-gradient(150deg,#ffffff12,#ffffff04);box-shadow:0 34px 90px #0009;transition:box-shadow .4s,border-color .4s}.quotebox.flash{border-color:var(--cy);box-shadow:0 0 0 3px #22d3ee55,0 34px 100px #0891b255}
 .pills{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.pill{border:1px solid var(--line);background:#ffffff08;color:#e2e8f0;border-radius:999px;padding:10px 15px;cursor:pointer;font-weight:800;transition:.25s}.pill:hover{transform:translateY(-2px)}.pill.active{background:linear-gradient(92deg,#7c3aed,#0891b2);border-color:transparent;box-shadow:0 12px 32px #7c3aed55}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:8px}label{font-weight:800}input,select,textarea{width:100%;border:1px solid var(--line);background:#070b16;color:#fff;border-radius:16px;padding:14px;transition:border-color .25s,box-shadow .25s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px #22d3ee33}.full{grid-column:1/-1}textarea{min-height:118px;resize:vertical}.fine{color:var(--mut);font-size:.88rem;margin:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:8px}label{font-weight:800}input,select,textarea{width:100%;border:1px solid var(--line);background:#070b16;color:#fff;border-radius:16px;padding:14px;transition:border-color .25s,box-shadow .25s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px #22d3ee33}.full{grid-column:1/-1}textarea{min-height:118px;resize:vertical}.fine{color:var(--mut);font-size:.88rem;margin:0}.err{color:#fda4af;font-size:.9rem;font-weight:700;margin:0}[aria-invalid="true"]{border-color:#fb7185!important;box-shadow:0 0 0 3px #fb718533}.checkline{display:flex;gap:10px;align-items:flex-start;color:var(--mut);font-weight:600;cursor:pointer}.checkline input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:#0891b2}
 .donate{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.mono{font-family:ui-monospace,monospace;word-break:break-all;font-size:.8rem}
 footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:24px;z-index:99;transform:translate(-50%,80px);background:#fff;color:#111;padding:12px 19px;border-radius:999px;font-weight:950;transition:transform .4s cubic-bezier(.2,1.4,.3,1)}.toast.show{transform:translate(-50%,0)}
 .reveal{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.reveal.in{opacity:1;transform:none}
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr}.stage{min-height:500px}.grid,.services,.proof,.bloggrid{grid-template-columns:repeat(2,1fr)}.bento{grid-template-columns:repeat(2,1fr)}.links{gap:16px}}
 @media(max-width:680px){header{top:8px}.nav{padding:9px 10px 9px 13px}.links{display:none}.brand{font-size:1.08rem}.mark{width:30px;height:30px}.hero{padding-top:116px}h1{font-size:clamp(3.1rem,16vw,4.7rem)}.stage{min-height:470px}.maincard{left:0;width:92%}.minicard{width:158px;padding:16px}.cvcard{top:0}.aimcard{right:0;bottom:8%}.aicard{bottom:0}.grid,.services,.proof,.bloggrid,.bento,.donate{grid-template-columns:1fr}.wide{grid-column:auto}form{grid-template-columns:1fr}.search{flex-direction:column}.search .btn{width:100%}section{padding:68px 0}.stats{gap:22px}}
+
+.langbtn{border:1px solid var(--line);background:#ffffff0d;color:#fff;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;min-height:44px}
+.langbtn:hover{border-color:var(--cy)}
+.mobilenav{display:none}
+@media(max-width:680px){
+ header{left:3%;right:3%}
+ .nav{gap:8px}.nav .btn{padding:10px 13px}
+ .mobilenav{display:flex;gap:8px;overflow-x:auto;padding:0 4px 10px;scrollbar-width:none}
+ .mobilenav::-webkit-scrollbar{display:none}
+ .mobilenav a{flex:0 0 auto;border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:10px 15px;font-weight:850;color:#fff;min-height:44px;display:flex;align-items:center}
+ .wrap{width:92%}
+ .btn,.chip,.pill,.filter{min-height:44px}
+ input,select,textarea{font-size:16px}
+ .search input{font-size:16px;padding:14px 8px}
+ .foot{flex-direction:column}
+ h2{font-size:clamp(2.1rem,11vw,3rem)}
+ .card{padding:22px}
+}
+@media(max-width:380px){.brand{font-size:.98rem}.nav .btn{padding:9px 10px;font-size:.9rem}.langbtn{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001s!important}.reveal{opacity:1;transform:none}#stars,#glow{display:none}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><div id="progress"></div><div id="glow"></div>
@@ -69,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}.foot{di
 <a class="brand" href="./" aria-label="yxvssef home"><span class="mark">YX</span><span style="color:#fff">yxv<b>ss</b>ef</span><span>.com</span></a>
 <nav class="links" aria-label="Main"><a href="#tools">Tools</a><a href="best-ai-tools.html">AI</a><a href="#services">Services</a><a href="#work">Work</a><a href="blog/">Blog</a></nav>
 <a class="btn primary magnetic" href="#quote" data-service="Custom">Hire me ↗</a>
-</div></header>
+<button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español">ES</button></div><nav class="mobilenav" aria-label="Mobile"><a href="#tools">Tools</a><a href="best-ai-tools.html">AI</a><a href="#services">Services</a><a href="#work">Work</a><a href="blog/">Blog</a><a href="#quote">Quote</a></nav></header>
 
 <main id="main">
 <div class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap hero-grid">
@@ -142,14 +161,14 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}.foot{di
 <section id="quote" class="wrap"><div class="quotebox reveal" id="quoteBox">
 <p class="kicker">Get a quote</p><h2>Let’s build something<br><span class="grad">people remember.</span></h2>
 <div class="pills" id="pills" role="group" aria-label="Choose a service"></div>
-<form id="quoteForm">
+<form id="quoteForm" novalidate>
 <div class="field"><label for="service">Service</label><select id="service" name="service" required>
-<option>Web design</option><option>Development</option><option>App / tool</option><option>AI experience</option><option>Bug hunting & QA</option><option>Translation ES · EN · AR</option><option>Custom</option></select></div>
-<div class="field"><label for="budget">Budget</label><select id="budget" name="budget"><option>Not sure yet</option><option>Under €100</option><option>€100–€500</option><option>€500+</option></select></div>
-<div class="field"><label for="contact">Your contact</label><input id="contact" name="contact" required autocomplete="email" placeholder="Email or @username"></div>
-<div class="field"><label for="deadline">Deadline</label><input id="deadline" name="deadline" placeholder="e.g. 2 weeks"></div>
-<div class="field full"><label for="details">Project</label><textarea id="details" name="details" required maxlength="1200" placeholder="Goal, links, must-haves…"></textarea></div>
-<button class="btn primary full magnetic" type="submit">Send request →</button>
+<option value="Web design">Web design</option><option value="Development">Development</option><option value="App / tool">App / tool</option><option value="AI experience">AI experience</option><option value="Bug hunting & QA">Bug hunting & QA</option><option value="Translation ES · EN · AR">Translation ES · EN · AR</option><option value="Custom">Custom</option></select></div>
+<div class="field"><label for="budget">Budget</label><select id="budget" name="budget"><option value="Not sure yet">Not sure yet</option><option value="Under €100">Under €100</option><option value="€100–€500">€100–€500</option><option value="€500+">€500+</option></select></div>
+<div class="field"><label for="contact">Your contact</label><input id="contact" name="contact" required minlength="3" maxlength="120" autocomplete="email" inputmode="email" placeholder="Email or @username" aria-describedby="contactErr"><p class="err" id="contactErr" role="alert" hidden></p></div>
+<div class="field"><label for="deadline">Deadline</label><input id="deadline" name="deadline" maxlength="60" placeholder="e.g. 2 weeks"></div>
+<div class="field full"><label for="details">Project</label><textarea id="details" name="details" required minlength="10" maxlength="1200" placeholder="Goal, links, must-haves…" aria-describedby="detailsErr"></textarea><p class="err" id="detailsErr" role="alert" hidden></p></div>
+<label class="checkline full"><input type="checkbox" id="publicOk" required> <span>I understand this opens a <strong>public</strong> GitHub request — no passwords or private data.</span></label><p class="err full" id="publicErr" role="alert" hidden></p><button class="btn primary full magnetic" type="submit">Send request →</button>
 <p class="fine full">Opens a public GitHub request. Never share passwords or private data.</p>
 </form></div></section>
 
@@ -173,8 +192,8 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').s
 addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
 
 /* rotating hero word */
-const words=['alive.','fast.','bold.','human.','yours.'];let wi=0;
-if(!reduced)setInterval(()=>{const el=$('#rotator');el.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-45%)',opacity:0}],{duration:280,easing:'ease-in'}).onfinish=()=>{wi=(wi+1)%words.length;el.textContent=words[wi];el.animate([{transform:'translateY(55%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,1.3,.3,1)'})}},2400);
+const words=()=>LANG==='es'?['vivas.','rápidas.','atrevidas.','humanas.','tuyas.']:['alive.','fast.','bold.','human.','yours.'];let wi=0;
+if(!reduced)setInterval(()=>{const el=$('#rotator');el.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-45%)',opacity:0}],{duration:280,easing:'ease-in'}).onfinish=()=>{wi=(wi+1)%words().length;el.textContent=words()[wi];el.animate([{transform:'translateY(55%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,1.3,.3,1)'})}},2400);
 
 /* particle canvas */
 (()=>{if(reduced)return;const c=$('#stars'),x=c.getContext('2d');let w,h,pts=[];
@@ -209,9 +228,9 @@ b.addEventListener('pointerleave',()=>b.style.transform='')});
 
 /* services -> quote form (preselect + flash + focus) */
 const serviceSel=$('#service'),pills=$('#pills');
-[...serviceSel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=o.text;b.dataset.service=o.text;
-b.onclick=()=>setService(o.text,false);pills.appendChild(b)});
-function setService(name,flash=true){if(![...serviceSel.options].some(o=>o.text===name))name='Custom';serviceSel.value=name;
+[...serviceSel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=o.text;b.dataset.service=o.value;
+b.onclick=()=>setService(o.value,false);pills.appendChild(b)});
+function setService(name,flash=true){if(![...serviceSel.options].some(o=>o.value===name))name='Custom';serviceSel.value=name;
 $$('#pills .pill').forEach(p=>p.classList.toggle('active',p.dataset.service===name));
 if(flash){const box=$('#quoteBox');box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');setTimeout(()=>box.classList.remove('flash'),1600)}}
 serviceSel.addEventListener('change',()=>setService(serviceSel.value,false));
@@ -221,16 +240,23 @@ if(location.hash==='#quote'&&wanted)setTimeout(()=>$('#details').focus({preventS
 
 /* local AI search (capped, no external API) */
 const DATA=[
-{k:['cv','resume','job','ats','trabajo','curriculum'],t:'Free CV Analyzer',d:'ATS score + missing keywords, in seconds.',u:'https://yxvsef.github.io/free-cv-analyzer/',c:'Try it'},
-{k:['aim','reaction','fps','game','juego','mira','crosshair','fortnite'],t:'Reaction & Aim Trainer',d:'Measure speed. Train precision.',u:'https://yxvsef.github.io/free-reaction-aim-trainer/',c:'Play'},
+{k:['cv','resume','job','ats','trabajo','curriculum','empleo','entrevista'],t:'Free CV Analyzer',d:'ATS score + missing keywords, in seconds.',u:'https://yxvsef.github.io/free-cv-analyzer/',c:'Try it'},
+{k:['aim','reaction','reaccion','fps','game','juego','jugar','punteria','crosshair','fortnite','miras'],t:'Reaction & Aim Trainer',d:'Measure speed. Train precision.',u:'https://yxvsef.github.io/free-reaction-aim-trainer/',c:'Play'},
 {k:['stream','key','teclas','obs','keyboard'],t:'Free Key Visualizer',d:'Show keys and clicks on stream, your style.',u:'https://github.com/yxvsef/free-key-visualizer',c:'Get it'},
-{k:['web','website','landing','design','diseño','tienda','shop','portfolio'],t:'Web design & development',d:'Animated, fast, SEO-ready. Built to convert.',u:'#quote',c:'Get a quote',s:'Web design'},
-{k:['app','tool','herramienta','program','software','automat'],t:'Custom apps & tools',d:'Small, sharp products people actually use.',u:'#quote',c:'Start',s:'App / tool'},
+{k:['web','website','landing','design','diseno','tienda','shop','portfolio','pagina','sitio'],t:'Web design & development',d:'Animated, fast, SEO-ready. Built to convert.',u:'#quote',c:'Get a quote',s:'Web design'},
+{k:['app','tool','herramienta','programa','software','automat','aplicacion'],t:'Custom apps & tools',d:'Small, sharp products people actually use.',u:'#quote',c:'Start',s:'App / tool'},
 {k:['bug','security','qa','test','vulnerab','seguridad'],t:'Bug hunting & QA',d:'Authorized testing. Clear reports. Real impact.',u:'#quote',c:'Request',s:'Bug hunting & QA'},
 {k:['traduc','translate','arab','árabe','english','spanish','español','ingles'],t:'Translation ES · EN · AR',d:'Natural translation for web, apps and docs.',u:'#quote',c:'Request',s:'Translation ES · EN · AR'},
-{k:['ai','ia','chatgpt','claude','image','video','write','coding','code'],t:'AI Finder',d:'Pick the right AI by job — not by hype.',u:'best-ai-tools.html',c:'Compare'}];
-let uses=+(sessionStorage.getItem('yx_ai_uses')||0);
-function show(t,d,u,c,s){const r=$('#result');r.innerHTML=`<span class="kicker">yxvssef AI · local</span><h3>${t}</h3><p>${d}</p><a class="btn primary" href="${u}" ${s?`data-service="${s}"`:''}>${c} →</a>`;
+{k:['ai','ia','chatgpt','claude','image','imagen','video','write','escribir','coding','code','programar','codigo'],t:'AI Finder',d:'Pick the right AI by job — not by hype.',u:'best-ai-tools.html',c:'Compare'}];
+
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function aiHit(data,q){const s=' '+norm(q).replace(/[^a-z0-9 ]/g,' ')+' ';let best=null,score=0;
+ for(const x of data){let sc=0;for(const k of x.k){const kk=norm(k);if(kk.length<=2){if(s.includes(' '+kk+' '))sc+=3}else if(s.includes(kk))sc+=kk.includes(' ')?3:2}
+  if(sc>score){score=sc;best=x}}return score?best:null}
+function aiUses(){try{return +(sessionStorage.getItem('yx_ai_uses')||0)}catch(e){return 0}}
+function aiBump(){try{sessionStorage.setItem('yx_ai_uses',aiUses()+1)}catch(e){}}
+
+function show(t,d,u,c,s){if(LANG==='es'){t=ES[t]||t;d=ES[d]||d;c=ES[c]||c}const r=$('#result');r.innerHTML=`<span class="kicker">yxvssef AI · local</span><h3>${t}</h3><p>${d}</p><a class="btn primary" href="${u}" ${s?`data-service="${s}"`:''}>${c} →</a>`;
 r.classList.add('show');r.querySelector('[data-service]')?.addEventListener('click',e=>setService(e.currentTarget.dataset.service))}
 function ask(q){q=(q||'').trim().slice(0,180);if(!q)return;
 if(uses>=20){show('Local limit reached','Try again later — or just request a build.','#quote','Contact','Custom');return}
@@ -244,9 +270,52 @@ $$('.chip').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;ask(b.textCont
 $$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){}
 const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)});
 
-/* quote submit -> prefilled GitHub issue */
-$('#quoteForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
-const body=['Service: '+f.get('service'),'Budget: '+f.get('budget'),'Deadline: '+(f.get('deadline')||'-'),'Contact: '+f.get('contact'),'','Project:',f.get('details')].join('\n');
+/* quote submit -> validated, then prefilled GitHub issue */
+function fieldError(input,errId,msg){const e=document.getElementById(errId);if(e){e.textContent=msg||'';e.hidden=!msg}input.setAttribute('aria-invalid',msg?'true':'false');return !msg}
+$('#quoteForm').addEventListener('submit',e=>{e.preventDefault();const es=LANG==='es';
+const contact=$('#contact'),details=$('#details'),ok=$('#publicOk');
+const c=contact.value.trim(),d=details.value.trim();
+const contactOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)||/^@?[A-Za-z0-9_.-]{3,}$/.test(c)||/^\+?[0-9][0-9 ()-]{6,}$/.test(c);
+let valid=fieldError(contact,'contactErr',contactOk?'':(es?'Escribe un email válido o tu @usuario.':'Enter a valid email or your @username.'));
+valid=fieldError(details,'detailsErr',d.length>=10?'':(es?'Cuéntame el proyecto en al menos 10 caracteres.':'Describe the project in at least 10 characters.'))&&valid;
+valid=fieldError(ok,'publicErr',ok.checked?'':(es?'Marca la casilla para continuar.':'Tick the box to continue.'))&&valid;
+if(!valid){(contact.getAttribute('aria-invalid')==='true'?contact:details.getAttribute('aria-invalid')==='true'?details:ok).focus();return}
+const f=new FormData(e.target);
+const body=['Service: '+f.get('service'),'Budget: '+f.get('budget'),'Deadline: '+((f.get('deadline')||'').trim()||'-'),'Contact: '+c,'','Project:',d].join('\n');
 location.href='https://github.com/yxvsef/yxvssef-website/issues/new?title='+encodeURIComponent('Quote: '+f.get('service'))+'&body='+encodeURIComponent(body)});
+['contact','details'].forEach(id=>document.getElementById(id).addEventListener('input',ev=>fieldError(ev.target,id+'Err','')));
+$('#publicOk').addEventListener('change',ev=>fieldError(ev.target,'publicErr',''));
+
+/* EN/ES language toggle (persisted, no external service) */
+const ES={
+'Skip to content':'Saltar al contenido','Tools':'Herramientas','Services':'Servicios','Work':'Trabajos','Hire me ↗':'Contrátame ↗',
+'Available for work':'Disponible para trabajar','Websites':'Webs','that feel':'que se sienten','alive.':'vivas.','fast.':'rápidas.','bold.':'atrevidas.','human.':'humanas.','yours.':'tuyas.',
+'— designer + developer. I build fast, visual products people actually remember.':'— diseñador + programador. Creo productos rápidos y visuales que la gente recuerda.',
+'Start a project →':'Empezar un proyecto →','Try free tools':'Probar herramientas gratis','free tools':'herramientas gratis','blog articles ES/EN':'artículos del blog ES/EN','languages':'idiomas','custom-built':'a medida',
+'Design × Code × AI':'Diseño × Código × IA','One person. Zero handoff. Full build.':'Una persona. Cero intermediarios. Todo construido.','CV score':'Puntuación CV','ATS-ready in seconds':'Listo para ATS en segundos','Aim trainer':'Entrenador de puntería','Speed. Precision. Repeat.':'Velocidad. Precisión. Repite.','AI finder':'Buscador IA','Right tool. Right job.':'Herramienta correcta. Trabajo correcto.',
+'Web design ✦':'Diseño web ✦','Development ✦':'Programación ✦','AI tools ✦':'Herramientas IA ✦','Apps ✦':'Apps ✦','Bug hunting ✦':'Búsqueda de bugs ✦','Translation ES·EN·AR ✦':'Traducción ES·EN·AR ✦',
+'What do you need?':'¿Qué necesitas?','Ask yxvssef AI':'Pregunta a yxvssef AI','Ask AI ✦':'Preguntar ✦','Build my website':'Crear mi web','Improve my CV':'Mejorar mi CV','Best AI for coding':'Mejor IA para programar','Train my aim':'Entrenar puntería','Translate to Arabic':'Traducir al árabe',
+'Smart local search. No external AI, no cost, no data leaves your browser.':'Buscador local inteligente. Sin IA externa, sin coste y sin que tus datos salgan del navegador.',
+'Free tools':'Herramientas gratis','Useful. Instant.':'Útiles. Instantáneas.','Free.':'Gratis.','How fast are you, really?':'¿Cómo de rápido eres de verdad?','Play now':'Jugar ahora','ATS score + missing keywords.':'Puntuación ATS + palabras clave que faltan.','Analyze':'Analizar','Crosshair Overlay':'Mira en pantalla','Your FPS crosshair, your rules.':'Tu mira FPS, tus reglas.','Get it':'Conseguirla','Built for Fortnite players.':'Hecha para jugadores de Fortnite.','Key Visualizer':'Visualizador de teclas','Keys on stream, your style.':'Teclas en stream, a tu estilo.','Best AI by job. No noise.':'La mejor IA por trabajo. Sin ruido.','Compare':'Comparar',
+'Pick one.':'Elige uno.','I build it.':'Yo lo construyo.','Tap a service — the quote form opens already set to it.':'Toca un servicio: el formulario se abre ya configurado.','Web design':'Diseño web','Landing pages & websites that convert.':'Landing pages y webs que convierten.','Request this':'Pedir esto','Development':'Programación','Websites, automation & integrations.':'Webs, automatización e integraciones.','Apps & tools':'Apps y herramientas','Small, sharp products people use.':'Productos pequeños y precisos que la gente usa.','AI experiences':'Experiencias IA','Search, assistants & workflows.':'Buscadores, asistentes y flujos.','Bug hunting & QA':'Búsqueda de bugs y QA','Authorized testing. Clear reports.':'Pruebas autorizadas. Informes claros.','Translation':'Traducción','Spanish · English · Arabic.':'Español · Inglés · Árabe.',
+'Open source':'Código abierto','Proof, not promises.':'Pruebas, no promesas.','Troubleshooting docs, reviewed & merged.':'Documentación revisada y fusionada.','View PR':'Ver PR','Markdown list grouping, fixed + tests.':'Listas Markdown corregidas + tests.','Spanish docs':'Docs en español','Open-source READMEs in Spanish.':'READMEs de código abierto en español.',
+'AI, without the hype.':'IA, sin humo.','What is the best AI in 2026?':'¿Cuál es la mejor IA en 2026?','Pick by job, not by hype.':'Elige por trabajo, no por moda.','Read':'Leer','Best AI for coding':'Mejor IA para programar','Copilot, Cursor or chat?':'¿Copilot, Cursor o chat?','Free AI tools that work':'Herramientas IA gratis que funcionan','Useful. No card to start.':'Útiles. Sin tarjeta para empezar.','All articles →':'Todos los artículos →',
+'Get a quote':'Pedir presupuesto','Let’s build something':'Construyamos algo','people remember.':'que la gente recuerde.','Service':'Servicio','Budget':'Presupuesto','Not sure yet':'Aún no lo sé','Under €100':'Menos de 100 €','Your contact':'Tu contacto','Deadline':'Plazo','Project':'Proyecto','Send request →':'Enviar solicitud →','Opens a public GitHub request. Never share passwords or private data.':'Abre una solicitud pública en GitHub. Nunca compartas contraseñas ni datos privados.',
+'Support':'Apoyo','Keep the tools free.':'Mantén las herramientas gratis.','Copy address':'Copiar dirección','Always check the network before sending.':'Comprueba siempre la red antes de enviar.','· Designer & developer':'· Diseñador y programador','AI tools':'Herramientas IA','Hire me':'Contrátame','Copied ✓':'Copiado ✓',
+'AI finder · checked Dec 2026':'Buscador IA · revisado dic 2026','Find your':'Encuentra tu','perfect AI.':'IA perfecta.','Tell it the job. Get the right tool.':'Di el trabajo. Consigue la herramienta.','No noise.':'Sin ruido.','What do you need AI for?':'¿Para qué necesitas IA?','Find AI ✦':'Buscar IA ✦','AI for coding':'IA para programar','AI for images':'IA para imágenes','AI with sources':'IA con fuentes','Make a video':'Hacer un vídeo',
+'By job':'Por trabajo','Pick a job.':'Elige un trabajo.','See the winners.':'Mira las ganadoras.','All':'Todas','Write':'Escribir','Research':'Investigar','Code':'Código','Design':'Diseño','Video & voice':'Vídeo y voz','Translate':'Traducir',
+'Everyday writing, ideas, analysis.':'Escritura diaria, ideas y análisis.','Open':'Abrir','Long documents, careful tone.':'Documentos largos, tono cuidado.','Google-connected, multimodal.':'Conectado a Google, multimodal.','Answers with sources you can check.':'Respuestas con fuentes comprobables.','AI editor for whole codebases.':'Editor IA para proyectos enteros.','Autocomplete inside your editor.':'Autocompletado en tu editor.','Striking images, strong style.':'Imágenes impactantes, estilo fuerte.','Fast designs for social & business.':'Diseños rápidos para redes y negocios.','Video':'Vídeo','Create & edit video with AI.':'Crea y edita vídeo con IA.','Voice':'Voz','Natural voices & dubbing.':'Voces naturales y doblaje.','Fast, natural translation.':'Traducción rápida y natural.','Human':'Humano','yxvssef translation':'Traducción yxvssef','Spanish · English · Arabic, by a human.':'Español · Inglés · Árabe, por una persona.','Request':'Pedir',
+'Plans and limits change — always verify on the official site before paying.':'Los planes y límites cambian: verifica siempre en la web oficial antes de pagar.','Want this in your product?':'¿Quieres esto en tu producto?','Your own AI search,':'Tu propio buscador IA,','inside your website.':'dentro de tu web.','Like the finder above — built for your customers, your brand, your rules.':'Como el buscador de arriba: para tus clientes, tu marca y tus reglas.','Get a quote →':'Pedir presupuesto →','Read: best AI 2026':'Leer: mejor IA 2026','Home':'Inicio','App / tool':'App / herramienta','AI experience':'Experiencia IA','Translation ES · EN · AR':'Traducción ES · EN · AR','Custom':'Personalizado','Free CV Analyzer':'Analizador de CV gratis','ATS score + missing keywords, in seconds.':'Puntuación ATS + palabras clave que faltan, en segundos.','Try it':'Probarlo','Reaction & Aim Trainer':'Entrenador de reacción y puntería','Measure speed. Train precision.':'Mide tu velocidad. Entrena tu precisión.','Play':'Jugar','Free Key Visualizer':'Visualizador de teclas gratis','Show keys and clicks on stream, your style.':'Muestra teclas y clics en stream, a tu estilo.','Web design & development':'Diseño y programación web','Animated, fast, SEO-ready. Built to convert.':'Animada, rápida y lista para SEO. Hecha para convertir.','Get a quote':'Pedir presupuesto','Custom apps & tools':'Apps y herramientas a medida','Small, sharp products people actually use.':'Productos pequeños y precisos que la gente usa.','Start':'Empezar','Authorized testing. Clear reports. Real impact.':'Pruebas autorizadas. Informes claros. Impacto real.','Request':'Pedir','Natural translation for web, apps and docs.':'Traducción natural para web, apps y documentos.','AI Finder':'Buscador IA','Pick the right AI by job — not by hype.':'Elige la IA correcta por trabajo, no por moda.','Local limit reached':'Límite local alcanzado','Try again later — or just request a build.':'Inténtalo más tarde, o pide directamente tu proyecto.','Contact':'Contacto','I understand this opens a':'Entiendo que esto abre una solicitud','public':'pública','GitHub request — no passwords or private data.':'en GitHub — sin contraseñas ni datos privados.','Quote':'Presupuesto'};
+const ES_PH={'Try: build my website, improve my CV, best AI for coding…':'Prueba: crear mi web, mejorar mi CV, mejor IA para programar…','Write, code, design, translate, make video…':'Escribir, programar, diseñar, traducir, hacer vídeo…','Email or @username':'Email o @usuario','e.g. 2 weeks':'ej. 2 semanas','Goal, links, must-haves…':'Objetivo, enlaces, imprescindibles…'};
+let LANG='en';try{LANG=localStorage.getItem('yx_lang')||((navigator.language||'en').startsWith('es')?'es':'en')}catch(e){}
+const textNodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+while(walker.nextNode()){const n=walker.currentNode,key=n.nodeValue.trim();if(ES[key])textNodes.push([n,n.nodeValue,key])}
+const phNodes=$$('[placeholder]').filter(el=>ES_PH[el.placeholder]).map(el=>[el,el.placeholder]);
+function setLang(l){LANG=l;document.documentElement.lang=l;try{localStorage.setItem('yx_lang',l)}catch(e){}
+ textNodes.forEach(([n,orig,key])=>{n.nodeValue=l==='es'?orig.replace(key,ES[key]):orig});
+ phNodes.forEach(([el,orig])=>{el.placeholder=l==='es'?ES_PH[orig]:orig});
+ const b=$('#langBtn');if(b){b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'Switch to English':'Cambiar a español')}}
+$('#langBtn')?.addEventListener('click',()=>setLang(LANG==='es'?'en':'es'));
+setLang(LANG);
 </script>
 </body></html>

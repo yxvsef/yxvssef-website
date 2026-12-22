@@ -42,6 +42,25 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}.foot{di
 .reveal{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.links{gap:16px}}
 @media(max-width:680px){header{top:8px}.nav{padding:9px 10px 9px 13px}.links{display:none}.brand{font-size:1.08rem}.mark{width:30px;height:30px}.hero{padding-top:128px}.grid{grid-template-columns:1fr}.search{flex-direction:column}.search .btn{width:100%}section{padding:62px 0}}
+
+.langbtn{border:1px solid var(--line);background:#ffffff0d;color:#fff;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;min-height:44px}
+.langbtn:hover{border-color:var(--cy)}
+.mobilenav{display:none}
+@media(max-width:680px){
+ header{left:3%;right:3%}
+ .nav{gap:8px}.nav .btn{padding:10px 13px}
+ .mobilenav{display:flex;gap:8px;overflow-x:auto;padding:0 4px 10px;scrollbar-width:none}
+ .mobilenav::-webkit-scrollbar{display:none}
+ .mobilenav a{flex:0 0 auto;border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:10px 15px;font-weight:850;color:#fff;min-height:44px;display:flex;align-items:center}
+ .wrap{width:92%}
+ .btn,.chip,.pill,.filter{min-height:44px}
+ input,select,textarea{font-size:16px}
+ .search input{font-size:16px;padding:14px 8px}
+ .foot{flex-direction:column}
+ h2{font-size:clamp(2.1rem,11vw,3rem)}
+ .card{padding:22px}
+}
+@media(max-width:380px){.brand{font-size:.98rem}.nav .btn{padding:9px 10px;font-size:.9rem}.langbtn{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001s!important}.reveal{opacity:1;transform:none}#stars,#glow{display:none}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><div id="progress"></div><div id="glow"></div>
@@ -49,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}.foot{di
 <a class="brand" href="./" aria-label="yxvssef home"><span class="mark">YX</span><span style="color:#fff">yxv<b>ss</b>ef</span><span>.com</span></a>
 <nav class="links" aria-label="Main"><a href="index.html#tools">Tools</a><a href="best-ai-tools.html" aria-current="page">AI</a><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="blog/">Blog</a></nav>
 <a class="btn primary magnetic" href="index.html?service=AI%20experience#quote">Hire me ↗</a>
-</div></header>
+<button class="langbtn" id="langBtn" type="button" aria-label="Cambiar a español">ES</button></div><nav class="mobilenav" aria-label="Mobile"><a href="index.html#tools">Tools</a><a href="best-ai-tools.html">AI</a><a href="index.html#services">Services</a><a href="blog/">Blog</a><a href="index.html#quote">Quote</a></nav></header>
 
 <main id="main">
 <div class="hero"><canvas id="stars" aria-hidden="true"></canvas><div class="wrap">
@@ -61,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:38px 0;color:var(--mut)}.foot{di
 <div class="result" id="result" aria-live="polite"></div>
 </div></div>
 
-<section class="wrap"><p class="kicker reveal">By job</p><h2 class="reveal">Pick a job.<br><span class="grad">See the winners.</span></h2>
+<section class="wrap" id="gridSection"><p class="kicker reveal">By job</p><h2 class="reveal">Pick a job.<br><span class="grad">See the winners.</span></h2>
 <div class="filters reveal" id="filters" role="group" aria-label="Filter AI tools">
 <button class="filter active" type="button" data-f="all">All</button><button class="filter" type="button" data-f="write">Write</button><button class="filter" type="button" data-f="research">Research</button><button class="filter" type="button" data-f="code">Code</button><button class="filter" type="button" data-f="design">Design</button><button class="filter" type="button" data-f="video">Video & voice</button><button class="filter" type="button" data-f="translate">Translate</button>
 </div>
@@ -121,16 +140,23 @@ if(show&&!reduced)card.animate([{opacity:0,transform:'translateY(22px) scale(.97
 
 /* local AI finder (capped, no external API) */
 const DATA=[
-{k:['code','coding','program','developer','bug','software'],t:'Cursor + Copilot',d:'Cursor for whole-codebase edits, Copilot for fast autocomplete. Review everything.',u:'https://cursor.com',c:'Open Cursor'},
-{k:['image','design','photo','logo','poster','imagen','diseño'],t:'Midjourney / Canva',d:'Midjourney for striking art, Canva Magic Studio for fast business design.',u:'https://www.canva.com',c:'Open Canva'},
-{k:['video','film','clip','movie'],t:'Runway',d:'Generate and edit video with AI controls.',u:'https://runwayml.com',c:'Open Runway'},
-{k:['voice','audio','speak','dub','voz'],t:'ElevenLabs',d:'Natural voices and dubbing in many languages.',u:'https://elevenlabs.io',c:'Open ElevenLabs'},
+{k:['code','coding','program','programar','codigo','developer','desarrollador','bug','software'],t:'Cursor + Copilot',d:'Cursor for whole-codebase edits, Copilot for fast autocomplete. Review everything.',u:'https://cursor.com',c:'Open Cursor'},
+{k:['image','imagen','design','diseno','photo','foto','logo','poster'],t:'Midjourney / Canva',d:'Midjourney for striking art, Canva Magic Studio for fast business design.',u:'https://www.canva.com',c:'Open Canva'},
+{k:['video','film','clip','movie','pelicula'],t:'Runway',d:'Generate and edit video with AI controls.',u:'https://runwayml.com',c:'Open Runway'},
+{k:['voice','audio','speak','dub','voz','hablar','doblaje'],t:'ElevenLabs',d:'Natural voices and dubbing in many languages.',u:'https://elevenlabs.io',c:'Open ElevenLabs'},
 {k:['source','research','fact','news','investiga','fuente'],t:'Perplexity',d:'Answers with sources you can actually check.',u:'https://www.perplexity.ai',c:'Open Perplexity'},
 {k:['traduc','translate','arab','árabe','spanish','english','español'],t:'DeepL + human review',d:'DeepL for speed. yxvssef for ES · EN · AR that sounds human.',u:'index.html?service=Translation%20ES%20%C2%B7%20EN%20%C2%B7%20AR#quote',c:'Request translation'},
 {k:['cv','resume','job','ats'],t:'Free CV Analyzer',d:'Not AI hype — your ATS score and missing keywords.',u:'https://yxvsef.github.io/free-cv-analyzer/',c:'Try it'},
-{k:['write','chat','essay','email','text','escribir'],t:'ChatGPT / Claude',d:'ChatGPT for everyday work, Claude for long careful documents.',u:'https://chatgpt.com',c:'Open ChatGPT'}];
-let uses=+(sessionStorage.getItem('yx_ai_uses')||0);
-function show(t,d,u,c){const r=$('#result');r.innerHTML=`<span class="kicker">yxvssef AI · local</span><h3>${t}</h3><p>${d}</p><a class="btn primary" href="${u}">${c} →</a>`;r.classList.add('show')}
+{k:['write','chat','essay','email','text','escribir','texto','redactar'],t:'ChatGPT / Claude',d:'ChatGPT for everyday work, Claude for long careful documents.',u:'https://chatgpt.com',c:'Open ChatGPT'}];
+
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function aiHit(data,q){const s=' '+norm(q).replace(/[^a-z0-9 ]/g,' ')+' ';let best=null,score=0;
+ for(const x of data){let sc=0;for(const k of x.k){const kk=norm(k);if(kk.length<=2){if(s.includes(' '+kk+' '))sc+=3}else if(s.includes(kk))sc+=kk.includes(' ')?3:2}
+  if(sc>score){score=sc;best=x}}return score?best:null}
+function aiUses(){try{return +(sessionStorage.getItem('yx_ai_uses')||0)}catch(e){return 0}}
+function aiBump(){try{sessionStorage.setItem('yx_ai_uses',aiUses()+1)}catch(e){}}
+
+function show(t,d,u,c){if(LANG==='es'){t=ES[t]||t;d=ES[d]||d;c=ES[c]||c}const r=$('#result');r.innerHTML=`<span class="kicker">yxvssef AI · local</span><h3>${t}</h3><p>${d}</p><a class="btn primary" href="${u}">${c} →</a>`;r.classList.add('show')}
 function ask(q){q=(q||'').trim().slice(0,180);if(!q)return;
 if(uses>=20){show('Local limit reached','Try again later — or get your own AI finder built.','index.html?service=AI%20experience#quote','Get a quote');return}
 uses++;sessionStorage.setItem('yx_ai_uses',uses);const s=q.toLowerCase();
@@ -138,5 +164,37 @@ const hit=DATA.find(x=>x.k.some(k=>s.includes(k)))||DATA[7];show(hit.t,hit.d,hit
 $('#ask').addEventListener('click',()=>ask($('#q').value));
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')ask(e.target.value)});
 $$('.chip').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;ask(b.textContent)});
+
+/* EN/ES language toggle (persisted, no external service) */
+const ES={
+'Skip to content':'Saltar al contenido','Tools':'Herramientas','Services':'Servicios','Work':'Trabajos','Hire me ↗':'Contrátame ↗',
+'Available for work':'Disponible para trabajar','Websites':'Webs','that feel':'que se sienten','alive.':'vivas.','fast.':'rápidas.','bold.':'atrevidas.','human.':'humanas.','yours.':'tuyas.',
+'— designer + developer. I build fast, visual products people actually remember.':'— diseñador + programador. Creo productos rápidos y visuales que la gente recuerda.',
+'Start a project →':'Empezar un proyecto →','Try free tools':'Probar herramientas gratis','free tools':'herramientas gratis','blog articles ES/EN':'artículos del blog ES/EN','languages':'idiomas','custom-built':'a medida',
+'Design × Code × AI':'Diseño × Código × IA','One person. Zero handoff. Full build.':'Una persona. Cero intermediarios. Todo construido.','CV score':'Puntuación CV','ATS-ready in seconds':'Listo para ATS en segundos','Aim trainer':'Entrenador de puntería','Speed. Precision. Repeat.':'Velocidad. Precisión. Repite.','AI finder':'Buscador IA','Right tool. Right job.':'Herramienta correcta. Trabajo correcto.',
+'Web design ✦':'Diseño web ✦','Development ✦':'Programación ✦','AI tools ✦':'Herramientas IA ✦','Apps ✦':'Apps ✦','Bug hunting ✦':'Búsqueda de bugs ✦','Translation ES·EN·AR ✦':'Traducción ES·EN·AR ✦',
+'What do you need?':'¿Qué necesitas?','Ask yxvssef AI':'Pregunta a yxvssef AI','Ask AI ✦':'Preguntar ✦','Build my website':'Crear mi web','Improve my CV':'Mejorar mi CV','Best AI for coding':'Mejor IA para programar','Train my aim':'Entrenar puntería','Translate to Arabic':'Traducir al árabe',
+'Smart local search. No external AI, no cost, no data leaves your browser.':'Buscador local inteligente. Sin IA externa, sin coste y sin que tus datos salgan del navegador.',
+'Free tools':'Herramientas gratis','Useful. Instant.':'Útiles. Instantáneas.','Free.':'Gratis.','How fast are you, really?':'¿Cómo de rápido eres de verdad?','Play now':'Jugar ahora','ATS score + missing keywords.':'Puntuación ATS + palabras clave que faltan.','Analyze':'Analizar','Crosshair Overlay':'Mira en pantalla','Your FPS crosshair, your rules.':'Tu mira FPS, tus reglas.','Get it':'Conseguirla','Built for Fortnite players.':'Hecha para jugadores de Fortnite.','Key Visualizer':'Visualizador de teclas','Keys on stream, your style.':'Teclas en stream, a tu estilo.','Best AI by job. No noise.':'La mejor IA por trabajo. Sin ruido.','Compare':'Comparar',
+'Pick one.':'Elige uno.','I build it.':'Yo lo construyo.','Tap a service — the quote form opens already set to it.':'Toca un servicio: el formulario se abre ya configurado.','Web design':'Diseño web','Landing pages & websites that convert.':'Landing pages y webs que convierten.','Request this':'Pedir esto','Development':'Programación','Websites, automation & integrations.':'Webs, automatización e integraciones.','Apps & tools':'Apps y herramientas','Small, sharp products people use.':'Productos pequeños y precisos que la gente usa.','AI experiences':'Experiencias IA','Search, assistants & workflows.':'Buscadores, asistentes y flujos.','Bug hunting & QA':'Búsqueda de bugs y QA','Authorized testing. Clear reports.':'Pruebas autorizadas. Informes claros.','Translation':'Traducción','Spanish · English · Arabic.':'Español · Inglés · Árabe.',
+'Open source':'Código abierto','Proof, not promises.':'Pruebas, no promesas.','Troubleshooting docs, reviewed & merged.':'Documentación revisada y fusionada.','View PR':'Ver PR','Markdown list grouping, fixed + tests.':'Listas Markdown corregidas + tests.','Spanish docs':'Docs en español','Open-source READMEs in Spanish.':'READMEs de código abierto en español.',
+'AI, without the hype.':'IA, sin humo.','What is the best AI in 2026?':'¿Cuál es la mejor IA en 2026?','Pick by job, not by hype.':'Elige por trabajo, no por moda.','Read':'Leer','Best AI for coding':'Mejor IA para programar','Copilot, Cursor or chat?':'¿Copilot, Cursor o chat?','Free AI tools that work':'Herramientas IA gratis que funcionan','Useful. No card to start.':'Útiles. Sin tarjeta para empezar.','All articles →':'Todos los artículos →',
+'Get a quote':'Pedir presupuesto','Let’s build something':'Construyamos algo','people remember.':'que la gente recuerde.','Service':'Servicio','Budget':'Presupuesto','Not sure yet':'Aún no lo sé','Under €100':'Menos de 100 €','Your contact':'Tu contacto','Deadline':'Plazo','Project':'Proyecto','Send request →':'Enviar solicitud →','Opens a public GitHub request. Never share passwords or private data.':'Abre una solicitud pública en GitHub. Nunca compartas contraseñas ni datos privados.',
+'Support':'Apoyo','Keep the tools free.':'Mantén las herramientas gratis.','Copy address':'Copiar dirección','Always check the network before sending.':'Comprueba siempre la red antes de enviar.','· Designer & developer':'· Diseñador y programador','AI tools':'Herramientas IA','Hire me':'Contrátame','Copied ✓':'Copiado ✓',
+'AI finder · checked Dec 2026':'Buscador IA · revisado dic 2026','Find your':'Encuentra tu','perfect AI.':'IA perfecta.','Tell it the job. Get the right tool.':'Di el trabajo. Consigue la herramienta.','No noise.':'Sin ruido.','What do you need AI for?':'¿Para qué necesitas IA?','Find AI ✦':'Buscar IA ✦','AI for coding':'IA para programar','AI for images':'IA para imágenes','AI with sources':'IA con fuentes','Make a video':'Hacer un vídeo',
+'By job':'Por trabajo','Pick a job.':'Elige un trabajo.','See the winners.':'Mira las ganadoras.','All':'Todas','Write':'Escribir','Research':'Investigar','Code':'Código','Design':'Diseño','Video & voice':'Vídeo y voz','Translate':'Traducir',
+'Everyday writing, ideas, analysis.':'Escritura diaria, ideas y análisis.','Open':'Abrir','Long documents, careful tone.':'Documentos largos, tono cuidado.','Google-connected, multimodal.':'Conectado a Google, multimodal.','Answers with sources you can check.':'Respuestas con fuentes comprobables.','AI editor for whole codebases.':'Editor IA para proyectos enteros.','Autocomplete inside your editor.':'Autocompletado en tu editor.','Striking images, strong style.':'Imágenes impactantes, estilo fuerte.','Fast designs for social & business.':'Diseños rápidos para redes y negocios.','Video':'Vídeo','Create & edit video with AI.':'Crea y edita vídeo con IA.','Voice':'Voz','Natural voices & dubbing.':'Voces naturales y doblaje.','Fast, natural translation.':'Traducción rápida y natural.','Human':'Humano','yxvssef translation':'Traducción yxvssef','Spanish · English · Arabic, by a human.':'Español · Inglés · Árabe, por una persona.','Request':'Pedir',
+'Plans and limits change — always verify on the official site before paying.':'Los planes y límites cambian: verifica siempre en la web oficial antes de pagar.','Want this in your product?':'¿Quieres esto en tu producto?','Your own AI search,':'Tu propio buscador IA,','inside your website.':'dentro de tu web.','Like the finder above — built for your customers, your brand, your rules.':'Como el buscador de arriba: para tus clientes, tu marca y tus reglas.','Get a quote →':'Pedir presupuesto →','Read: best AI 2026':'Leer: mejor IA 2026','Home':'Inicio','Cursor for whole-codebase edits, Copilot for fast autocomplete. Review everything.':'Cursor para editar proyectos enteros, Copilot para autocompletar rápido. Revisa todo.','Midjourney for striking art, Canva Magic Studio for fast business design.':'Midjourney para arte impactante, Canva Magic Studio para diseño rápido de negocio.','Generate and edit video with AI controls.':'Genera y edita vídeo con controles IA.','Natural voices and dubbing in many languages.':'Voces naturales y doblaje en muchos idiomas.','Answers with sources you can check.':'Respuestas con fuentes comprobables.','DeepL + human review':'DeepL + revisión humana','DeepL for speed. yxvssef for ES · EN · AR that sounds human.':'DeepL para velocidad. yxvssef para ES · EN · AR que suena humano.','Request translation':'Pedir traducción','Not AI hype — your ATS score and missing keywords.':'Sin humo: tu puntuación ATS y palabras clave que faltan.','Try it':'Probarlo','ChatGPT for everyday work, Claude for long careful documents.':'ChatGPT para el día a día, Claude para documentos largos y cuidados.','Local limit reached':'Límite local alcanzado','Try again later — or get your own AI finder built.':'Inténtalo más tarde, o pide tu propio buscador IA.','Quote':'Presupuesto'};
+const ES_PH={'Try: build my website, improve my CV, best AI for coding…':'Prueba: crear mi web, mejorar mi CV, mejor IA para programar…','Write, code, design, translate, make video…':'Escribir, programar, diseñar, traducir, hacer vídeo…','Email or @username':'Email o @usuario','e.g. 2 weeks':'ej. 2 semanas','Goal, links, must-haves…':'Objetivo, enlaces, imprescindibles…'};
+let LANG='en';try{LANG=localStorage.getItem('yx_lang')||((navigator.language||'en').startsWith('es')?'es':'en')}catch(e){}
+const textNodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+while(walker.nextNode()){const n=walker.currentNode,key=n.nodeValue.trim();if(ES[key])textNodes.push([n,n.nodeValue,key])}
+const phNodes=$$('[placeholder]').filter(el=>ES_PH[el.placeholder]).map(el=>[el,el.placeholder]);
+function setLang(l){LANG=l;document.documentElement.lang=l;try{localStorage.setItem('yx_lang',l)}catch(e){}
+ textNodes.forEach(([n,orig,key])=>{n.nodeValue=l==='es'?orig.replace(key,ES[key]):orig});
+ phNodes.forEach(([el,orig])=>{el.placeholder=l==='es'?ES_PH[orig]:orig});
+ const b=$('#langBtn');if(b){b.textContent=l==='es'?'EN':'ES';b.setAttribute('aria-label',l==='es'?'Switch to English':'Cambiar a español')}}
+$('#langBtn')?.addEventListener('click',()=>setLang(LANG==='es'?'en':'es'));
+setLang(LANG);
 </script>
 </body></html>
