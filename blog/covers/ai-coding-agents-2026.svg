@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Coding agents, controlled">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07131f"/><stop offset="1" stop-color="#123b2a"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g opacity=".18" stroke="#fff"><path d="M0 120H1200M0 300H1200M0 480H1200M180 0V630M480 0V630M780 0V630M1040 0V630"/></g>
+<circle cx="980" cy="95" r="210" fill="#34d399" opacity=".28" filter="url(#glow)"/><circle cx="120" cy="560" r="180" fill="#22d3ee" opacity=".2" filter="url(#glow)"/>
+<g transform="translate(720 90)"><path d="M180 0 L330 55 V210 C330 320 260 390 180 430 C100 390 30 320 30 210 V55 Z" fill="#0f172acc" stroke="url(#ac)" stroke-width="8"/><path d="M125 180 L75 230 L125 280 M235 180 L285 230 L235 280 M205 150 L155 310" fill="none" stroke="#67e8f9" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g><g font-family="monospace" font-size="34" fill="#a5f3fc" opacity=".9"><text x="90" y="210">&lt;agent&gt;</text><text x="150" y="285">review ✓</text><text x="90" y="360">sandbox</text></g>
+<text x="64" y="92" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="6" fill="#34d399">YXVSSEF · AI / GAMES / CODE</text>
+<text x="62" y="500" font-family="Arial,sans-serif" font-size="64" font-weight="900" fill="#fff">Coding agents, controlled</text>
+<text x="64" y="552" font-family="Arial,sans-serif" font-size="30" fill="#cbd5e1">Sandboxes · costs · review gates</text>
+</svg>
