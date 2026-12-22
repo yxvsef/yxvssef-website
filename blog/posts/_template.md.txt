@@ -1,0 +1,16 @@
+---
+title: Title / Título
+slug: url-slug
+lang: en
+translation: slug-de-la-traduccion
+date: 2026-12-22
+category: AI Guides
+description: One-line SEO description.
+---
+Intro paragraph.
+
+## Heading
+- Point one
+- Point two
+
+Closing with a link to [AI tools](/best-ai-tools.html).
